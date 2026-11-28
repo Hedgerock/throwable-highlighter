@@ -165,6 +165,7 @@ NNNN-краткое-название.md
 - [ADR-0038: Различать категории исключений в контексте CATCH](0038-intellij-catch-throwable-categories.md)
 - [ADR-0039: Разделить контексты, категории и оформление IntelliJ-подсветки](0039-intellij-highlighting-style-catalog.md)
 - [ADR-0040: Использовать Type Hierarchy для определения наследников Throwable в VS Code](0040-vscode-throwable-type-hierarchy.md)
+- [ADR-0041: Различать категории исключений в контексте THROWS](0041-intellij-throws-throwable-categories.md)
 
 ---
 
