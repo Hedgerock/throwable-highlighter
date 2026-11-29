@@ -5,11 +5,11 @@ import org.jetbrains.annotations.Nls;
 import org.jetbrains.annotations.NotNull;
 
 enum ThrowableHighlightingContext {
-    CLASS("Throwable class", HighlightSeverity.INFORMATION),
-    IMPORT("Throwable import", HighlightSeverity.TEXT_ATTRIBUTES),
-    CATCH("Throwable catch", HighlightSeverity.INFORMATION),
-    THROWS("Throwable throws", HighlightSeverity.INFORMATION),
-    JAVADOC("Throwable Javadoc", HighlightSeverity.INFORMATION);
+    CLASS("Class", HighlightSeverity.INFORMATION),
+    IMPORT("Import", HighlightSeverity.TEXT_ATTRIBUTES),
+    CATCH("Catch", HighlightSeverity.INFORMATION),
+    THROWS("Throws", HighlightSeverity.INFORMATION),
+    JAVADOC("Javadoc", HighlightSeverity.INFORMATION);
 
     private final @Nls String displayName;
     private final HighlightSeverity severity;
@@ -21,7 +21,7 @@ enum ThrowableHighlightingContext {
 
     @Nls
     @NotNull
-    public String getSourceDisplayName() {
+    public String getDisplayName() {
         return displayName;
     }
 
