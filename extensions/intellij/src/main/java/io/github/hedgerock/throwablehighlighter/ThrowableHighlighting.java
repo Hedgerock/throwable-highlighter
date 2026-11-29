@@ -35,6 +35,15 @@ public final class ThrowableHighlighting {
     public static final TextAttributesKey THROWABLE_THROWS =
             TextAttributesKey.createTextAttributesKey("THROWABLE_THROWS", THROWABLE_CLASS);
 
+    public static final TextAttributesKey THROWABLE_THROWS_CHECKED =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_THROWS_CHECKED", THROWABLE_THROWS);
+
+    public static final TextAttributesKey THROWABLE_THROWS_RUNTIME_EXCEPTION =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_THROWS_RUNTIME_EXCEPTION", THROWABLE_THROWS);
+
+    public static final TextAttributesKey THROWABLE_THROWS_ERROR =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_THROWS_ERROR", THROWABLE_THROWS);
+
     public static final TextAttributesKey THROWABLE_JAVADOC =
             TextAttributesKey.createTextAttributesKey("THROWABLE_JAVADOC", THROWABLE_CLASS);
 

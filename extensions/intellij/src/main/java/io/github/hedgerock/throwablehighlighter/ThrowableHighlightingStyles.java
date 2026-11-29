@@ -51,7 +51,23 @@ final class ThrowableHighlightingStyles {
                                     "throwableCatchError"))),
             ThrowableHighlightingContext.THROWS,
             new ContextStyles(
-                    new StyleDefinition("Throws", ThrowableHighlighting.THROWABLE_THROWS, "throwableThrows"), Map.of()),
+                    new StyleDefinition("Throws//Base attributes", ThrowableHighlighting.THROWABLE_THROWS, null),
+                    Map.of(
+                            ThrowableCategory.CHECKED,
+                            new StyleDefinition(
+                                    "Throws//Checked",
+                                    ThrowableHighlighting.THROWABLE_THROWS_CHECKED,
+                                    "throwableThrowsChecked"),
+                            ThrowableCategory.RUNTIME_EXCEPTION,
+                            new StyleDefinition(
+                                    "Throws//Runtime exception",
+                                    ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION,
+                                    "throwableThrowsRuntimeException"),
+                            ThrowableCategory.ERROR,
+                            new StyleDefinition(
+                                    "Throws//Error",
+                                    ThrowableHighlighting.THROWABLE_THROWS_ERROR,
+                                    "throwableThrowsError"))),
             ThrowableHighlightingContext.JAVADOC,
             new ContextStyles(
                     new StyleDefinition("Javadoc", ThrowableHighlighting.THROWABLE_JAVADOC, "throwableJavadoc"),

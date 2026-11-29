@@ -33,17 +33,20 @@ public final class ThrowableColorSettingsPageTest extends TestCase {
         assertTrue(page.getHighlighter().getTokenHighlights(JavaTokenType.END_OF_LINE_COMMENT).length > 0);
     }
 
-    public void testShouldMapDemoTagToThrowableThrowsHighlighting() {
+    public void testShouldPreviewAllThrowsCategories() {
         Map<String, TextAttributesKey> highlighting = page.getAdditionalHighlightingTagToDescriptorMap();
-
-        assertEquals(ThrowableHighlighting.THROWABLE_THROWS, highlighting.get("throwableThrows"));
-    }
-
-    public void testShouldContainThrowableThrowsTagInDemoText() {
         String demoText = page.getDemoText();
 
-        assertTrue(demoText.contains("<throwableThrows>"));
-        assertTrue(demoText.contains("</throwableThrows>"));
+        assertEquals(ThrowableHighlighting.THROWABLE_THROWS_CHECKED, highlighting.get("throwableThrowsChecked"));
+        assertEquals(
+                ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION,
+                highlighting.get("throwableThrowsRuntimeException"));
+        assertEquals(ThrowableHighlighting.THROWABLE_THROWS_ERROR, highlighting.get("throwableThrowsError"));
+
+        assertTrue(demoText.contains("throws <throwableThrowsChecked>CheckedException</throwableThrowsChecked>"));
+        assertTrue(demoText.contains(
+                "<throwableThrowsRuntimeException>ApplicationException</throwableThrowsRuntimeException>"));
+        assertTrue(demoText.contains("<throwableThrowsError>ApplicationError</throwableThrowsError>"));
     }
 
     public void testShouldContainThrowableImportTagInDemoText() {
@@ -81,7 +84,7 @@ public final class ThrowableColorSettingsPageTest extends TestCase {
 
         Map<String, TextAttributesKey> tags = page.getAdditionalHighlightingTagToDescriptorMap();
 
-        assertEquals(9, tags.size());
+        assertEquals(11, tags.size());
         assertTrue(descriptorKeys.containsAll(tags.values()));
     }
 

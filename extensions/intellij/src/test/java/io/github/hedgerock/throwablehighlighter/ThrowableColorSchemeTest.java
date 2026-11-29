@@ -11,6 +11,29 @@ import org.jdom.Element;
 
 public final class ThrowableColorSchemeTest extends BasePlatformTestCase {
 
+    public void testShouldRestoreSavedThrowsAttributesAndKeepCategoryOverride() {
+        EditorColorsSchemeImpl original = createScheme();
+        TextAttributes base = createAttributes(0x123456, Font.BOLD);
+        original.setAttributes(ThrowableHighlighting.THROWABLE_THROWS, base);
+
+        Element savedScheme = new Element("scheme");
+        original.writeExternal(savedScheme);
+
+        EditorColorsSchemeImpl restored = createScheme();
+        restored.readExternal(savedScheme);
+
+        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_CHECKED));
+        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION));
+        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_ERROR));
+
+        TextAttributes custom = createAttributes(0x654321, Font.ITALIC);
+        restored.setAttributes(ThrowableHighlighting.THROWABLE_THROWS_CHECKED, custom);
+
+        assertEquals(custom, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_CHECKED));
+        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION));
+        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_ERROR));
+    }
+
     public void testShouldApplySavedCatchAttributesToEveryCategory() {
         EditorColorsSchemeImpl original = createScheme();
         TextAttributes expected = createAttributes(0x123456, Font.BOLD);

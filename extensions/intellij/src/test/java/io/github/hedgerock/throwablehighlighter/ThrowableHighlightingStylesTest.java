@@ -59,9 +59,11 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                 styles.categoryStyle(ThrowableCategory.ERROR).attributesKey());
     }
 
-    public void testShouldUseCategoriesOnlyForClassAndCatch() {
-        Set<ThrowableHighlightingContext> categorized =
-                Set.of(ThrowableHighlightingContext.CLASS, ThrowableHighlightingContext.CATCH);
+    public void testShouldUseCategoriesForClassCatchAndThrows() {
+        Set<ThrowableHighlightingContext> categorized = Set.of(
+                ThrowableHighlightingContext.CLASS,
+                ThrowableHighlightingContext.CATCH,
+                ThrowableHighlightingContext.THROWS);
 
         for (ThrowableHighlightingContext context : ThrowableHighlightingContext.values()) {
             assertEquals(
@@ -82,7 +84,10 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                 Map.entry("THROWABLE_CATCH_CHECKED", "Catch//Checked"),
                 Map.entry("THROWABLE_CATCH_RUNTIME_EXCEPTION", "Catch//Runtime exception"),
                 Map.entry("THROWABLE_CATCH_ERROR", "Catch//Error"),
-                Map.entry("THROWABLE_THROWS", "Throws"),
+                Map.entry("THROWABLE_THROWS", "Throws//Base attributes"),
+                Map.entry("THROWABLE_THROWS_CHECKED", "Throws//Checked"),
+                Map.entry("THROWABLE_THROWS_RUNTIME_EXCEPTION", "Throws//Runtime exception"),
+                Map.entry("THROWABLE_THROWS_ERROR", "Throws//Error"),
                 Map.entry("THROWABLE_JAVADOC", "Javadoc"));
 
         List<ThrowableHighlightingStyles.StyleDefinition> styleDefinitions = ThrowableHighlightingStyles.allStyles();
@@ -92,21 +97,23 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                         styleDefinition -> styleDefinition.attributesKey().getExternalName(),
                         ThrowableHighlightingStyles.StyleDefinition::settingsPath));
 
-        assertEquals(11, styleDefinitions.size());
+        assertEquals(14, styleDefinitions.size());
         assertEquals(expected, actual);
     }
 
     public void testShouldPreservePreviewTagBindings() {
-        Map<String, String> expected = Map.of(
-                "throwableChecked", "THROWABLE_CHECKED",
-                "throwableRuntimeException", "THROWABLE_RUNTIME_EXCEPTION",
-                "throwableError", "THROWABLE_ERROR",
-                "throwableImport", "THROWABLE_IMPORT",
-                "throwableCatchChecked", "THROWABLE_CATCH_CHECKED",
-                "throwableCatchRuntimeException", "THROWABLE_CATCH_RUNTIME_EXCEPTION",
-                "throwableCatchError", "THROWABLE_CATCH_ERROR",
-                "throwableThrows", "THROWABLE_THROWS",
-                "throwableJavadoc", "THROWABLE_JAVADOC");
+        Map<String, String> expected = Map.ofEntries(
+                Map.entry("throwableChecked", "THROWABLE_CHECKED"),
+                Map.entry("throwableRuntimeException", "THROWABLE_RUNTIME_EXCEPTION"),
+                Map.entry("throwableError", "THROWABLE_ERROR"),
+                Map.entry("throwableImport", "THROWABLE_IMPORT"),
+                Map.entry("throwableCatchChecked", "THROWABLE_CATCH_CHECKED"),
+                Map.entry("throwableCatchRuntimeException", "THROWABLE_CATCH_RUNTIME_EXCEPTION"),
+                Map.entry("throwableCatchError", "THROWABLE_CATCH_ERROR"),
+                Map.entry("throwableThrowsChecked", "THROWABLE_THROWS_CHECKED"),
+                Map.entry("throwableThrowsRuntimeException", "THROWABLE_THROWS_RUNTIME_EXCEPTION"),
+                Map.entry("throwableThrowsError", "THROWABLE_THROWS_ERROR"),
+                Map.entry("throwableJavadoc", "THROWABLE_JAVADOC"));
 
         Map<String, String> actual = ThrowableHighlightingStyles.allStyles().stream()
                 .filter(styleDefinition -> styleDefinition.previewTag() != null)
@@ -143,10 +150,8 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
     }
 
     public void testShouldRejectCategoriesForPlainContexts() {
-        for (ThrowableHighlightingContext context : List.of(
-                ThrowableHighlightingContext.IMPORT,
-                ThrowableHighlightingContext.THROWS,
-                ThrowableHighlightingContext.JAVADOC)) {
+        for (ThrowableHighlightingContext context :
+                List.of(ThrowableHighlightingContext.IMPORT, ThrowableHighlightingContext.JAVADOC)) {
             Assert.assertThrows(
                     IllegalArgumentException.class,
                     () -> ThrowableHighlightingStyles.forContext(context).categoryStyle(ThrowableCategory.CHECKED));

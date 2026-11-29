@@ -69,7 +69,10 @@ public final class ThrowableColorSettingsPage implements ColorSettingsPage {
              * @throws <throwableJavadoc>ApplicationException</throwableJavadoc> if execution fails
              * @exception java.lang.<throwableJavadoc>IllegalStateException</throwableJavadoc> if the state is invalid
              */
-            public void execute() throws <throwableThrows>ApplicationException</throwableThrows> {
+            public void execute() throws <throwableThrowsChecked>CheckedException</throwableThrowsChecked>,
+                <throwableThrowsRuntimeException>ApplicationException</throwableThrowsRuntimeException>,
+                <throwableThrowsError>ApplicationError</throwableThrowsError>
+            {
                 try {
                     if (checkedException != null) {
                         throw checkedException;
