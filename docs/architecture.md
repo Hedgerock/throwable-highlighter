@@ -77,16 +77,15 @@ Java-ссылка извлекается из `PsiDocReferenceHolder` внутр
 
 ### `ThrowableHighlightingContext`
 
-Перечисление представляет место применения подсветки и хранит severity
-и подпись источника плагина.
+Перечисление представляет место применения подсветки и хранит severity и подпись контекста.
 
-| Контекст  | Severity          | Подпись источника   |
-| --------- | ----------------- | ------------------ |
-| `CLASS`   | `INFORMATION`     | `Throwable class`  |
-| `IMPORT`  | `TEXT_ATTRIBUTES` | `Throwable import` |
-| `CATCH`   | `INFORMATION`     | `Throwable catch`  |
-| `THROWS`  | `INFORMATION`     | `Throwable throws` |
-| `JAVADOC` | `INFORMATION`     | `Throwable Javadoc` |
+| Контекст  | Severity          | Подпись контекста |
+| --------- | ----------------- | ----------------- |
+| `CLASS`   | `INFORMATION`     | `Class`           |
+| `IMPORT`  | `TEXT_ATTRIBUTES` | `Import`          |
+| `CATCH`   | `INFORMATION`     | `Catch`           |
+| `THROWS`  | `INFORMATION`     | `Throws`          |
+| `JAVADOC` | `INFORMATION`     | `Javadoc`         |
 
 Контекст определяет `ThrowableAnnotator`. Подписи используются формой выбора источников.
 
@@ -103,7 +102,7 @@ Java-ссылка извлекается из `PsiDocReferenceHolder` внутр
 
 `StyleDefinition` описывает одну настройку цветовой схемы: путь в дереве настроек, цветовой ключ и необязательный тег предпросмотра.
 
-`ContextStyles` объединяет базовое оформление контекста и оформление его категорий. Категории описаны для `CLASS` и `CATCH`.
+`ContextStyles` объединяет базовое оформление контекста и оформление его категорий. Категории описаны для `CLASS`, `CATCH` и `THROWS`.
 Остальные контексты используют базовое оформление.
 
 `forContext()` возвращает описание оформления контекста. `allStyles()` предоставляет общий список настроек для страницы цветовой схемы.
@@ -134,22 +133,25 @@ Java-ссылка извлекается из `PsiDocReferenceHolder` внутр
 - `THROWABLE_CATCH_CHECKED` — checked-типы в параметрах `catch`;
 - `THROWABLE_CATCH_RUNTIME_EXCEPTION` — `RuntimeException` и его наследники в параметрах `catch`;
 - `THROWABLE_CATCH_ERROR` — `Error` и его наследники в параметрах `catch`;
-- `THROWABLE_THROWS` — типы в списках `throws`;
+- `THROWABLE_THROWS` — родительские атрибуты категорий `THROWS`;
+- `THROWABLE_THROWS_CHECKED` — checked-типы в списках `throws`;
+- `THROWABLE_THROWS_RUNTIME_EXCEPTION` — `RuntimeException` и его наследники в списках `throws`;
+- `THROWABLE_THROWS_ERROR` — `Error` и его наследники в списках `throws`;
 - `THROWABLE_JAVADOC` — имена классов в Javadoc `@throws` и `@exception`.
 
 `THROWABLE_CLASS` наследует стандартные атрибуты Java-класса.
 
 Ключи категорий `CLASS` и базовые ключи остальных контекстов наследуют атрибуты `THROWABLE_CLASS`.
 Ключи категорий `CATCH` наследуют атрибуты `THROWABLE_CATCH`.
+Ключи категории `THROWS` наследуют атрибуты `THROWABLE_THROWS`.
 
 ### `ThrowableColorSettingsPage`
 
 `ThrowableColorSettingsPage` добавляет раздел `Throwable Highlighter` в настройки цветовой схемы IDE.
 
-Страница формирует одиннадцать дескрипторов настроек и девять соответствий тегов
-предпросмотра из `ThrowableHighlightingStyles`.
+Страница формирует 14 дескрипторов настроек и 11 соответствий тегов предпросмотра из `ThrowableHighlightingStyles`.
 
-Настройки `CLASS` и `CATCH` отображаются группами с базовыми атрибутами и категориями.
+Настройки `CLASS`, `CATCH` и `THROWS` отображаются группами с базовыми атрибутами и категориями.
 
 Демонстрационный код содержит объявления, ссылки, явный импорт, параметры `catch`
 и multi-catch, список `throws` и Javadoc-теги `@throws` и `@exception`.
@@ -159,7 +161,7 @@ Java-ссылка извлекается из `PsiDocReferenceHolder` внутр
 
 Перечисление задаёт общий источник для каждого контекста подсветки.
 
-- `PLUGIN` применяет ключ категории для `CLASS`, `CATCH` и ключ контекста для остальных элементов.
+- `PLUGIN` применяет ключ категории для `CLASS`, `CATCH`, `THROWS` и ключ контекста для остальных элементов.
 - `JAVA` использует стандартное оформление IDE.
 
 ### `ThrowableHighlightingSettings`
@@ -175,7 +177,13 @@ Java-ссылка извлекается из `PsiDocReferenceHolder` внутр
 
 ### `ThrowableHighlightingSettingsComponent`
 
-Swing-компонент создаёт селект для каждого контекста и хранит выбранные значения как черновик страницы настроек.
+Swing-компонент создаёт селект для каждого контекста и хранит выбранные значения как черновик страницы настроек. Массовые
+действия меняют источники в том же черновике.
+
+### `ThrowableHighlightingPreview`
+
+Встроенный редактор использует Java-пример из `ThrowableColorSettingsPage` и сопоставляет его теги с контекстами и цветовыми
+ключами из `ThrowableHighlightingStyles`. При смене источника обновляется разметка соответствующего контекста.
 
 ### `ThrowableHighlightingSettingsConfigurable`
 

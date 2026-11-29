@@ -28,7 +28,7 @@ The preview uses custom category colors.
 - Inherits standard Java class attributes through `Class > Base attributes` by default.
 - Supports inherited or custom attributes for individual categories and contexts.
 - Provides separate attributes for checked types, runtime exceptions, and errors
-  in class declarations, references, and `catch` parameters.
+  in class declarations and references, catch parameters, and throws clauses.
 
 ## IntelliJ Platform Configuration
 
@@ -36,30 +36,23 @@ Configure highlighting under:
 
 `Settings | Editor | Color Scheme | Throwable Highlighter`
 
-`Class` and `Catch` each contain four settings:
-
-- `Base attributes`;
-- `Checked`;
-- `Runtime exception`;
-- `Error`.
-
-Class declarations and references use the category settings under `Class`.
-Catch parameters use the category settings under `Catch`. Each type in a multi-catch
-parameter receives its category's attributes.
+`Class`, `Catch`, and `Throws` each provide `Base attributes`, `Checked`,
+`Runtime exception`, and `Error`. Each type in a multi-catch parameter or a
+`throws` clause uses its category's attributes.
 
 Category settings inherit `Base attributes` from their group by default.
-`Catch > Base attributes`, `Import`, `Throws`, and `Javadoc` inherit
-`Class > Base attributes`.
+`Catch > Base attributes`, `Throws > Base attributes`, `Import`, and `Javadoc`
+inherit `Class > Base attributes`.
 
-Grouping preserves existing color keys and configured attributes.
+Choose a source under `Settings | Tools | Throwable Highlighter`.
 
-Choose a source for each context under `Settings | Tools | Throwable Highlighter`.
-
-- The source named after the context, such as `Throwable throws`, uses its color scheme attributes.
+- `Throwable Highlighter` uses the plugin's color scheme attributes.
 - `Java highlighting` uses the IDE's standard highlighting for that context.
 
-The plugin source is the default for each context. Choices apply to all projects in the IDE and persist between sessions.
-The color scheme stores attributes separately from the selected sources.
+Use `Use Java for all` or `Use plugin for all` to switch every context at once.
+The Java preview updates as you make changes. `Apply` or `OK` applies those
+changes to open editors. Source selections apply to all projects in the IDE
+and persist between sessions.
 
 See the [configuration guide](docs/configuration.md) for details. The guide is
 available in Russian.

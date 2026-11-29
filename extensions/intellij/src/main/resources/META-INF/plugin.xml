@@ -15,23 +15,22 @@
     </p>
 
     <p>
-        Provides separate attributes for checked types, runtime exceptions,
-        and errors in class declarations, references, and catch parameters.
-        Each type in a multi-catch parameter receives its category's attributes.
+        Provides separate attributes for checked types, runtime exceptions, and
+        errors in class declarations and references, <code>catch</code> parameters,
+        and <code>throws</code> clauses.
     </p>
 
     <p>
-        Configure colors under
-        <b>Editor | Color Scheme | Throwable Highlighter</b>.
-        The <code>Class</code> and <code>Catch</code> groups contain base
-        and category attributes. Separate settings are available for
-        <code>Import</code>, <code>Throws</code>, and <code>Javadoc</code>.
+        Configure attributes under <b>Editor | Color Scheme | Throwable Highlighter</b>.
+        The <code>Class</code>, <code>Catch</code>, and <code>Throws</code> groups
+        contain base and category attributes. Separate settings are available for
+        <code>Import</code> and <code>Javadoc</code>.
     </p>
 
     <p>
-        Category attributes inherit the base attributes of their group.
-        Catch base attributes, imports, throws clauses, and Javadoc inherit
-        class base attributes by default.
+        Category attributes inherit their group's base attributes by default.
+        Catch and throws base attributes, import attributes, and Javadoc attributes
+        inherit class base attributes by default.
     </p>
 
     <p>
@@ -40,6 +39,7 @@
         The plugin source uses the configured color scheme attributes.
         Choose <code>Java highlighting</code> to use the IDE's standard
         highlighting for that context.
+        Switch all contexts at once and preview changes before applying them.
     </p>
     ]]>
     </description>

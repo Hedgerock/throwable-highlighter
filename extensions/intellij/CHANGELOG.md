@@ -6,6 +6,17 @@ The project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Separate color scheme attributes for checked types, runtime exceptions, and errors in `throws` clauses.
+  Existing `Throws` attributes are inherited by default.
+- A live Java preview in the highlighting source settings shows changes before you apply them.
+- Actions to switch all contexts to Java or Throwable Highlighter at once.
+
+### Changed
+
+- The highlighting source settings use short context labels and link directly to the color scheme settings.
+
 ## [1.6.0] - 2026-11-20
 
 ### Added
