@@ -1,0 +1,338 @@
+{
+  "environment": {
+    "kind": "extension-host",
+    "sourceCommit": "6c949d30d7c84ab33b25d0706e2ff84e3cfe7898",
+    "sourceState": "working-tree-before-commit",
+    "vscodeVersion": "1.144.0",
+    "javaExtensionVersion": "1.58.0",
+    "javaServerMode": "Standard"
+  },
+  "scenario": {
+    "fixture": "StandardThrowableContextFixture.java",
+    "baselineCatalogRef": "vscode-v0.2.0",
+    "baselineVariant": "vscode-0.2.0",
+    "repetitions": 10
+  },
+  "measurements": [
+    {
+      "repetition": 1,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 68.223
+    },
+    {
+      "repetition": 1,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 36.873
+    },
+    {
+      "repetition": 1,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 85.621
+    },
+    {
+      "repetition": 1,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 16.31
+    },
+    {
+      "repetition": 2,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 30.861
+    },
+    {
+      "repetition": 2,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 57.909
+    },
+    {
+      "repetition": 2,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 20.736
+    },
+    {
+      "repetition": 2,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 162.939
+    },
+    {
+      "repetition": 3,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 41.583
+    },
+    {
+      "repetition": 3,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 21.413
+    },
+    {
+      "repetition": 3,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 62.904
+    },
+    {
+      "repetition": 3,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 15.234
+    },
+    {
+      "repetition": 4,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 27.049
+    },
+    {
+      "repetition": 4,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 43.653
+    },
+    {
+      "repetition": 4,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 18.688
+    },
+    {
+      "repetition": 4,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 92.398
+    },
+    {
+      "repetition": 5,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 43.232
+    },
+    {
+      "repetition": 5,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 21.728
+    },
+    {
+      "repetition": 5,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 59.708
+    },
+    {
+      "repetition": 5,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 14.33
+    },
+    {
+      "repetition": 6,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 19.494
+    },
+    {
+      "repetition": 6,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 42.698
+    },
+    {
+      "repetition": 6,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 17.131
+    },
+    {
+      "repetition": 6,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 61.79
+    },
+    {
+      "repetition": 7,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 53.378
+    },
+    {
+      "repetition": 7,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 30.617
+    },
+    {
+      "repetition": 7,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 68.942
+    },
+    {
+      "repetition": 7,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 19.995
+    },
+    {
+      "repetition": 8,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 24.61
+    },
+    {
+      "repetition": 8,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 45.912
+    },
+    {
+      "repetition": 8,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 19.102
+    },
+    {
+      "repetition": 8,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 56.918
+    },
+    {
+      "repetition": 9,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 38.263
+    },
+    {
+      "repetition": 9,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 20.33
+    },
+    {
+      "repetition": 9,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 57.868
+    },
+    {
+      "repetition": 9,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 12.802
+    },
+    {
+      "repetition": 10,
+      "type": "SQLException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 21.486
+    },
+    {
+      "repetition": 10,
+      "type": "SQLException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 2,
+      "elapsedMs": 36.545
+    },
+    {
+      "repetition": 10,
+      "type": "NoSuchFileException",
+      "variant": "expanded",
+      "confirmed": true,
+      "providerRequests": 1,
+      "elapsedMs": 18.355
+    },
+    {
+      "repetition": 10,
+      "type": "NoSuchFileException",
+      "variant": "vscode-0.2.0",
+      "confirmed": true,
+      "providerRequests": 3,
+      "elapsedMs": 59.649
+    }
+  ]
+}
