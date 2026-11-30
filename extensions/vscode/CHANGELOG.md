@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Recognizes more standard Java exceptions and errors, including `SQLException`
   and `NoSuchFileException`, as soon as their declarations are resolved.

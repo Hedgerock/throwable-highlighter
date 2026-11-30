@@ -3,6 +3,13 @@
 Highlights Java types derived from `Throwable` in class declarations and references, imports, `catch` parameters, and
 `throws` clauses.
 
+## What's new in 0.3.0
+
+- Resolves more standard Java exceptions and errors directly, including
+  `SQLException` and `NoSuchFileException`, once their declarations are available.
+- Keeps highlighting on subsequent lines while a string or character literal is incomplete.
+- Handles Unicode escapes when finding the boundaries of Java comments and literals.
+
 ## What's new in 0.2.0
 
 Throwable Highlighter recognizes more Java exception types, including classes with an annotated superclass.
