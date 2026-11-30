@@ -51,6 +51,23 @@ suite("Throwable highlighting", () => {
 
         await assertHighlighting(document, expected);
     });
+
+    test("finds all highlighting contexts for standard JDK exceptions from the catalog", async () => {
+        const document = await openJavaFixture("usage", "StandardThrowableContextFixture.java");
+
+        const expected = [
+            expectedHighlight(document, "NoSuchFileException", "NoSuchFileException;", "import"),
+            expectedHighlight(document, "SQLException", "SQLException;", "import"),
+            expectedHighlight(document, "SQLException", "SQLException, NoSuchFileException", "throws"),
+            expectedHighlight(document, "NoSuchFileException", "NoSuchFileException {", "throws"),
+            expectedHighlight(document, "NoSuchFileException", 'NoSuchFileException("input.txt")', "class"),
+            expectedHighlight(document, "SQLException", 'SQLException("Database unavailable")', "class"),
+            expectedHighlight(document, "SQLException", "SQLException |", "catch"),
+            expectedHighlight(document, "NoSuchFileException", "NoSuchFileException failure", "catch")
+        ];
+
+        await assertHighlighting(document, expected);
+    });
 });
 
 async function assertHighlighting(

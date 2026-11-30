@@ -199,7 +199,7 @@ test("resolves known-named parents instead of confirming them by name", async ()
 });
 
 test("requires a resolved class declaration even for known type names", async () => {
-    for (const name of ["RuntimeException", "java.lang.RuntimeException"]) {
+    for (const name of ["RuntimeException", "java.lang.RuntimeException", "SQLException", "java.sql.SQLException"]) {
         for (const declarationResolution of [unavailableDeclarations(), declarationsOf([])]) {
             const resolver = createResolver();
             let wasResolved = false;
@@ -256,17 +256,46 @@ test("confirms known types by the qualified name of their declarations", async (
     }
 });
 
+test("confirms java.sql.SQLException without resolving its superclass", async () => {
+    const resolver = createResolver();
+    const declaration = {
+        ...declarationWithSuperclass("SQLException", "Exception"),
+        qualifiedName: "java.sql.SQLException"
+    };
+
+    let parentRequests = 0;
+
+    const result = await resolver.resolve(
+        declaration.nameReference,
+        context(),
+        async () => declarationsOf([declaration]),
+        async () => {
+            parentRequests++;
+            return unavailable();
+        }
+    );
+
+    assert.deepEqual(result, confirmed(true));
+    assert.equal(parentRequests, 0);
+});
+
 test("does not confirm unrelated classes with known simple names", async () => {
-    for (const qualifiedName of ["RuntimeException", "example.RuntimeException", "java.lang.Outer.RuntimeException"]) {
+    for (const qualifiedName of [
+        "RuntimeException",
+        "example.RuntimeException",
+        "java.lang.Outer.RuntimeException",
+        "example.SQLException"
+    ]) {
         const resolver = createResolver();
+        const name = qualifiedName.slice(qualifiedName.lastIndexOf(".") + 1);
 
         const result = await resolver.resolve(
-            reference("RuntimeException"),
+            reference(name),
             context(),
             async () =>
                 declarationsOf([
                     {
-                        ...declarationWithoutSuperclass("RuntimeException"),
+                        ...declarationWithoutSuperclass(name),
                         qualifiedName
                     }
                 ]),

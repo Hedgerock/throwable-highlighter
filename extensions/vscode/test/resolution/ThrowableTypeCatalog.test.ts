@@ -10,7 +10,20 @@ test("recognizes known Throwable types by fully qualified name", () => {
         "java.lang.RuntimeException",
         "java.io.IOException",
         "java.lang.IllegalArgumentException",
-        "java.lang.IllegalStateException"
+        "java.lang.IllegalStateException",
+        "java.lang.Error",
+        "java.lang.AssertionError",
+        "java.lang.LinkageError",
+        "java.lang.NullPointerException",
+        "java.lang.UnsupportedOperationException",
+        "java.lang.NumberFormatException",
+        "java.lang.InterruptedException",
+        "java.io.FileNotFoundException",
+        "java.io.UncheckedIOException",
+        "java.nio.file.NoSuchFileException",
+        "java.sql.SQLException",
+        "java.util.concurrent.TimeoutException",
+        "java.util.concurrent.CompletionException"
     ];
 
     assert.equal(ThrowableTypeCatalog.KNOWN_TYPES.length, names.length);
@@ -27,7 +40,8 @@ test("does not recognize known types by simple name", () => {
         "RuntimeException",
         "IOException",
         "IllegalArgumentException",
-        "IllegalStateException"
+        "IllegalStateException",
+        "SQLException"
     ];
 
     for (const name of names) {
@@ -54,7 +68,8 @@ test("does not recognize matching names from other packages", () => {
         "example.RuntimeException",
         "example.IOException",
         "java.lang.IOException",
-        "java.io.RuntimeException"
+        "java.io.RuntimeException",
+        "example.SQLException"
     ];
 
     for (const name of names) {

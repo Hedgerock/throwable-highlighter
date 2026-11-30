@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import {mock} from "node:test";
 
 import * as vscode from "vscode";
 
 import {JavaCodeMask} from "@throwable-highlighter/java/JavaCodeMask";
 import {JavaClassDeclarationReader} from "@throwable-highlighter/resolution/JavaClassDeclarationReader";
 import {JavaTypeDefinitionResolver} from "@throwable-highlighter/resolution/JavaTypeDefinitionResolver";
+import {ThrowableTypeCatalog} from "@throwable-highlighter/resolution/ThrowableTypeCatalog";
 
 import {openJavaFixture, positionOf, waitForJavaSupport} from "./support/javaSupport";
 import {waitForThrowableType} from "./support/throwableResolution";
@@ -51,6 +53,95 @@ suite("Java type resolution", () => {
     });
 
     if (process.env.THROWABLE_HIGHLIGHTER_MEASURE_JAVA === "1") {
+        test("measures standard Throwable catalog with real Java support", async () => {
+            const document = await openJavaFixture("usage", "StandardThrowableContextFixture.java");
+            const targets = [
+                {type: "SQLException", position: positionOf(document, "SQLException, NoSuchFileException")},
+                {type: "NoSuchFileException", position: positionOf(document, "NoSuchFileException {")}
+            ];
+
+            const baselineCatalog = new Set([
+                "java.lang.Throwable",
+                "java.lang.Exception",
+                "java.lang.RuntimeException",
+                "java.io.IOException",
+                "java.lang.IllegalArgumentException",
+                "java.lang.IllegalStateException"
+            ]);
+
+            const expandedMatches = ThrowableTypeCatalog.isKnownThrowableType.bind(ThrowableTypeCatalog);
+            const resolver = new JavaTypeDefinitionResolver(new JavaCodeMask());
+            const providerRequests = mock.method(resolver["providerRequestLimiter"], "run");
+            const matchType = mock.method(ThrowableTypeCatalog, "isKnownThrowableType");
+
+            try {
+                const variants = [
+                    {name: "vscode-0.2.0", matches: (name: string) => baselineCatalog.has(name)},
+                    {name: "expanded", matches: expandedMatches}
+                ] as const;
+
+                const measure = async (target: (typeof targets)[number], variant: (typeof variants)[number]) => {
+                    matchType.mock.mockImplementation(variant.matches);
+                    resolver.clearCache();
+                    providerRequests.mock.resetCalls();
+
+                    const startedAt = performance.now();
+                    const confirmed = await resolver.isThrowableType(document, target.position);
+                    const elapsedMs = Number((performance.now() - startedAt).toFixed(3));
+
+                    if (variant.name === "expanded") {
+                        assert.equal(confirmed, true, target.type);
+                    }
+
+                    return {
+                        type: target.type,
+                        variant: variant.name,
+                        confirmed,
+                        providerRequests: providerRequests.mock.callCount(),
+                        elapsedMs
+                    };
+                };
+
+                for (const target of targets) {
+                    await waitForThrowableType(resolver, document, target.position);
+                }
+
+                for (const target of targets) {
+                    for (const variant of variants) {
+                        await measure(target, variant);
+                    }
+                }
+
+                const repetitions = 10;
+                const measurements = [];
+
+                for (let repetition = 1; repetition <= repetitions; repetition++) {
+                    const order = repetition % 2 === 1 ? variants : [...variants].reverse();
+                    for (const target of targets) {
+                        for (const variant of order) {
+                            measurements.push({
+                                repetition,
+                                ...(await measure(target, variant))
+                            });
+                        }
+                    }
+                }
+
+                console.log(
+                    "[java-standard-throwable-catalog-benchmark] " +
+                        JSON.stringify({
+                            vscodeVersion: vscode.version,
+                            repetitions,
+                            measurements
+                        })
+                );
+            } finally {
+                matchType.mock.restore();
+                providerRequests.mock.restore();
+                resolver.dispose();
+            }
+        });
+
         test("measures Type Hierarchy fallback with real Java support", async () => {
             const usage = await openJavaFixture("usage", "HierarchyResolutionUsage.java");
             const scenarios = [
