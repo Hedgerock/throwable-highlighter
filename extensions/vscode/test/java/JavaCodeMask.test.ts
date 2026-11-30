@@ -113,6 +113,44 @@ test("recovers from an unfinished character literal at a line ending", () => {
     }
 });
 
+test("ends a line comment at an escaped line ending", () => {
+    for (const lineEnding of ["\\u000a", "\\uu000d", "\\u000d\\u000a"]) {
+        const comment = "// 😀 IOException " + lineEnding;
+        const source = comment + " RuntimeException visible = null;";
+
+        assertMaskedRange(source, 0, comment.length);
+    }
+});
+
+test("masks a block comment with escaped delimiters", () => {
+    const comment = "\\u002f\\u002a IOException \\u002a\\u002f";
+    const source = comment + " RuntimeException visible = null;";
+
+    assertMaskedRange(source, 0, comment.length);
+});
+
+test("masks a string with escaped delimiters and whitespace", () => {
+    const prefix = "String message = ";
+    const literal = "\\u0022 IOException \\u0020\\u0022";
+    const source = prefix + literal + "; RuntimeException visible = null;";
+
+    assertMaskedRange(source, prefix.length, prefix.length + literal.length);
+});
+
+test("preserves a line comment after an ineligible Unicode escape", () => {
+    const comment = "// \\\\u000a IOException";
+    const source = comment + "\nRuntimeException visible = null;";
+
+    assertMaskedRange(source, 0, comment.length);
+});
+
+test("recognizes a Unicode escape after a translated backslash", () => {
+    const comment = "// \\u005c\\u000a";
+    const source = comment + " RuntimeException visible = null;";
+
+    assertMaskedRange(source, 0, comment.length);
+});
+
 function assertTextBlockMasked(source: string): void {
     assertMaskedRange(source, source.indexOf('"""'), source.lastIndexOf('"""') + 3);
 }
