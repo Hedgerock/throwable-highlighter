@@ -89,6 +89,30 @@ test("preserves escaped character handling in character literals", () => {
     }
 });
 
+test("recovers from an unfinished string literal at a line ending", () => {
+    const prefix = "String message = ";
+
+    for (const lineEnding of ["\n", "\r", "\r\n"]) {
+        for (const literal of ['"😀 IOException', '"😀 IOException\\']) {
+            const source = prefix + literal + lineEnding + "RuntimeException visible = null;";
+
+            assertMaskedRange(source, prefix.length, prefix.length + literal.length);
+        }
+    }
+});
+
+test("recovers from an unfinished character literal at a line ending", () => {
+    const prefix = "char marker = ";
+
+    for (const lineEnding of ["\n", "\r\n", "\r"]) {
+        for (const literal of ["'x", "'\\"]) {
+            const source = prefix + literal + lineEnding + "RuntimeException visible = null;";
+
+            assertMaskedRange(source, prefix.length, prefix.length + literal.length);
+        }
+    }
+});
+
 function assertTextBlockMasked(source: string): void {
     assertMaskedRange(source, source.indexOf('"""'), source.lastIndexOf('"""') + 3);
 }

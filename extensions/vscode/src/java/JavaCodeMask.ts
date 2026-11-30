@@ -52,11 +52,15 @@ export class JavaCodeMask {
 
             this.maskCharacter(masked, index);
 
-            if (state === "lineComment") {
-                if (current === "\n" || current === "\r") {
+            if (current === "\n" || current === "\r") {
+                if (state === "lineComment" || state === "string" || state === "character") {
                     state = "code";
                 }
 
+                continue;
+            }
+
+            if (state === "lineComment") {
                 continue;
             }
 
@@ -81,7 +85,9 @@ export class JavaCodeMask {
             if (
                 (state === "string" || state === "character" || state === "textBlock") &&
                 current === "\\" &&
-                next !== undefined
+                next !== undefined &&
+                next !== "\n" &&
+                next !== "\r"
             ) {
                 this.maskCharacter(masked, index + 1);
                 index++;
