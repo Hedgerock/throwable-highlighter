@@ -132,6 +132,28 @@ test("preserves UTF-16 positions across line endings", async context => {
     }
 });
 
+test("preserves Throwable ranges after an escaped line ending and an unfinished literal", () => {
+    const lines = [
+        String.raw`// 😀 IOException \u000a import java.io.IOException;`,
+        'String message = "IOException',
+        "void run() throws IOException {}"
+    ];
+
+    const candidates = findCandidates(lines.join("\r\n")).filter(candidate => candidate.typeName === "IOException");
+
+    assert.deepEqual(
+        candidates.map(candidate => ({
+            context: candidate.context,
+            start: [candidate.range.start.line, candidate.range.start.character],
+            end: [candidate.range.end.line, candidate.range.end.character]
+        })),
+        [
+            {context: "import", start: [0, 40], end: [0, 51]},
+            {context: "throws", start: [2, 18], end: [2, 29]}
+        ]
+    );
+});
+
 test("preserves complete Java identifiers in declarations and all four contexts", async context => {
     const names = [
         "customException",

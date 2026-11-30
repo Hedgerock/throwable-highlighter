@@ -4,6 +4,8 @@
 
 - Recognizes more standard Java exceptions and errors, including `SQLException`
   and `NoSuchFileException`, as soon as their declarations are resolved.
+- Keeps highlighting on subsequent lines while a string or character literal is incomplete.
+- Handles Unicode escapes when finding the boundaries of Java comments and literals.
 
 ## 0.2.0
 
