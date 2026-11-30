@@ -1,0 +1,227 @@
+{
+  "formatVersion": 1,
+  "environment": {
+    "platform": "Windows x64",
+    "javaExtensionVersion": "1.58.0",
+    "javaVersion": "25.0.4.1",
+    "javaHeapOptions": [
+      "-Xms100m",
+      "-Xmx2G"
+    ],
+    "javaServerMode": "Standard"
+  },
+  "scenario": {
+    "workspace": "workspace-B2pbJp",
+    "profile": "definition",
+    "exceptionCount": 100,
+    "usageTypeCounts": [
+      10,
+      50,
+      100
+    ],
+    "durationSeconds": 270,
+    "baselineSeconds": 30,
+    "budget": {
+      "firstUsage100Ms": 4000,
+      "medianRepeatedUsage100Ms": 750,
+      "extensionHostPeakRssMiB": 550,
+      "javaPeakWorkingSetMiB": 650
+    }
+  },
+  "runs": [
+    {
+      "label": "VSIX 0.2.0",
+      "version": "0.2.0",
+      "enabled": true,
+      "group": "comparison",
+      "vscodeVersion": "1.148.0",
+      "reportDirectory": "resources-scale-20261130T215651131Z",
+      "collectorCheckoutCommit": "45f1dbf4012940c244d7a34cacedb4d7fafdd0ba",
+      "javaStartedAtUtc": "2026-11-30T21:55:53.2663522Z",
+      "measurementStartedAtUtc": "2026-11-30T21:57:35.8499415Z",
+      "javaAgeAtStartSeconds": 102.583,
+      "javaSampleCount": 267,
+      "workingSetMiB": {
+        "first": 246.31,
+        "baselineMin": 246.31,
+        "baselineMax": 246.31,
+        "peak": 397.36,
+        "increaseToPeak": 151.05,
+        "last": 387.71
+      },
+      "peakWorkingSetAtSeconds": 95.266,
+      "peakWorkingSetPhase": "first-100",
+      "peakPrivateBytesMiB": 449.29,
+      "workingSetSamplesAboveBudget": 0,
+      "extensionHost": {
+        "sampleCount": 267,
+        "peakRssMiB": 238.05,
+        "firstUsage100Ms": 2438.497,
+        "repeatedUsage100Ms": [
+          407.188,
+          455.377,
+          402.437
+        ],
+        "medianRepeatedUsage100Ms": 407.188
+      }
+    },
+    {
+      "label": "VSIX 0.3.0",
+      "version": "0.3.0",
+      "enabled": true,
+      "group": "comparison",
+      "vscodeVersion": "1.148.0",
+      "reportDirectory": "resources-scale-20261130T213720113Z",
+      "collectorCheckoutCommit": "45f1dbf4012940c244d7a34cacedb4d7fafdd0ba",
+      "javaStartedAtUtc": "2026-11-30T21:36:48.8496028Z",
+      "measurementStartedAtUtc": "2026-11-30T21:38:04.5035185Z",
+      "javaAgeAtStartSeconds": 75.654,
+      "javaSampleCount": 267,
+      "workingSetMiB": {
+        "first": 251.16,
+        "baselineMin": 251.07,
+        "baselineMax": 251.16,
+        "peak": 418.5,
+        "increaseToPeak": 167.34,
+        "last": 365.29
+      },
+      "peakWorkingSetAtSeconds": 93.22,
+      "peakWorkingSetPhase": "first-100",
+      "peakPrivateBytesMiB": 468.24,
+      "workingSetSamplesAboveBudget": 0,
+      "extensionHost": {
+        "sampleCount": 267,
+        "peakRssMiB": 240.75,
+        "firstUsage100Ms": 2403.202,
+        "repeatedUsage100Ms": [
+          412.735,
+          421.648,
+          378.05
+        ],
+        "medianRepeatedUsage100Ms": 412.735
+      }
+    },
+    {
+      "label": "Расширение отключено",
+      "version": null,
+      "enabled": false,
+      "group": "comparison",
+      "vscodeVersion": "1.148.0",
+      "reportDirectory": "resources-scale-20261130T214516477Z",
+      "collectorCheckoutCommit": "45f1dbf4012940c244d7a34cacedb4d7fafdd0ba",
+      "javaStartedAtUtc": "2026-11-30T21:44:54.7426636Z",
+      "measurementStartedAtUtc": "2026-11-30T21:46:07.7086149Z",
+      "javaAgeAtStartSeconds": 72.966,
+      "javaSampleCount": 267,
+      "workingSetMiB": {
+        "first": 237.28,
+        "baselineMin": 237.28,
+        "baselineMax": 237.28,
+        "peak": 310.86,
+        "increaseToPeak": 73.59,
+        "last": 279.59
+      },
+      "peakWorkingSetAtSeconds": 32.366,
+      "peakWorkingSetPhase": "first-10",
+      "peakPrivateBytesMiB": 385.41,
+      "workingSetSamplesAboveBudget": 0,
+      "extensionHost": null
+    },
+    {
+      "label": "VSIX 0.3.0 · ранний 1",
+      "version": "0.3.0",
+      "enabled": true,
+      "group": "earlier",
+      "reportDirectory": "resources-scale-20261130T210557112Z",
+      "collectorCheckoutCommit": "45f1dbf4012940c244d7a34cacedb4d7fafdd0ba",
+      "javaStartedAtUtc": "2026-11-30T21:04:19.1078455Z",
+      "measurementStartedAtUtc": "2026-11-30T21:06:06.3184449Z",
+      "javaAgeAtStartSeconds": 107.211,
+      "javaSampleCount": 267,
+      "workingSetMiB": {
+        "first": 651.45,
+        "baselineMin": 650.43,
+        "baselineMax": 651.45,
+        "peak": 786.99,
+        "increaseToPeak": 135.54,
+        "last": 785.87
+      },
+      "peakWorkingSetAtSeconds": 205.684,
+      "peakWorkingSetPhase": "repeat-3-100",
+      "peakPrivateBytesMiB": 787.63,
+      "workingSetSamplesAboveBudget": 267,
+      "extensionHost": {
+        "sampleCount": 267,
+        "peakRssMiB": 237.69,
+        "firstUsage100Ms": 2517.331,
+        "repeatedUsage100Ms": [
+          476.242,
+          441.503,
+          395.836
+        ],
+        "medianRepeatedUsage100Ms": 441.503
+      }
+    },
+    {
+      "label": "VSIX 0.3.0 · ранний 2",
+      "version": "0.3.0",
+      "enabled": true,
+      "group": "earlier",
+      "reportDirectory": "resources-scale-20261130T211635396Z",
+      "collectorCheckoutCommit": "45f1dbf4012940c244d7a34cacedb4d7fafdd0ba",
+      "javaStartedAtUtc": "2026-11-30T21:16:10.1940005Z",
+      "measurementStartedAtUtc": "2026-11-30T21:16:41.0054785Z",
+      "javaAgeAtStartSeconds": 30.811,
+      "javaSampleCount": 267,
+      "workingSetMiB": {
+        "first": 597.45,
+        "baselineMin": 597.39,
+        "baselineMax": 597.45,
+        "peak": 742.93,
+        "increaseToPeak": 145.48,
+        "last": 687.75
+      },
+      "peakWorkingSetAtSeconds": 93.146,
+      "peakWorkingSetPhase": "first-100",
+      "peakPrivateBytesMiB": 751.3,
+      "workingSetSamplesAboveBudget": 181,
+      "extensionHost": {
+        "sampleCount": 267,
+        "peakRssMiB": 222.66,
+        "firstUsage100Ms": 2415.173,
+        "repeatedUsage100Ms": [
+          460.366,
+          420.494,
+          415.13
+        ],
+        "medianRepeatedUsage100Ms": 420.494
+      }
+    },
+    {
+      "label": "Отключено · ранний",
+      "version": null,
+      "enabled": false,
+      "group": "earlier",
+      "vscodeVersion": "1.148.0",
+      "reportDirectory": "resources-scale-20261130T212842266Z",
+      "collectorCheckoutCommit": "45f1dbf4012940c244d7a34cacedb4d7fafdd0ba",
+      "javaStartedAtUtc": "2026-11-30T21:25:02.7078266Z",
+      "measurementStartedAtUtc": "2026-11-30T21:29:00.8903793Z",
+      "javaAgeAtStartSeconds": 238.183,
+      "javaSampleCount": 267,
+      "workingSetMiB": {
+        "first": 237.84,
+        "baselineMin": 237.84,
+        "baselineMax": 237.86,
+        "peak": 298.55,
+        "increaseToPeak": 60.7,
+        "last": 271.53
+      },
+      "peakWorkingSetAtSeconds": 201.52,
+      "peakWorkingSetPhase": "repeat-3-100",
+      "peakPrivateBytesMiB": 360.02,
+      "workingSetSamplesAboveBudget": 0,
+      "extensionHost": null
+    }
+  ]
+}
