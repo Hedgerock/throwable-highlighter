@@ -167,6 +167,8 @@ NNNN-краткое-название.md
 - [ADR-0040: Использовать Type Hierarchy для определения наследников Throwable в VS Code](0040-vscode-throwable-type-hierarchy.md)
 - [ADR-0041: Различать категории исключений в контексте THROWS](0041-intellij-throws-throwable-categories.md)
 - [ADR-0042: Расширить каталог стандартных Throwable-типов VS Code](0042-vscode-standard-throwable-catalog.md)
+- [ADR-0043: Различать категории исключений в контекстах IMPORT и JAVADOC](0043-intellij-import-and-javadoc-throwable-categories.md)
+- [ADR-0044: Подсвечивать ссылки на типы Throwable в Javadoc](0044-intellij-javadoc-type-links.md)
 
 ---
 
