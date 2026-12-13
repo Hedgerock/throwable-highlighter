@@ -20,6 +20,15 @@ public final class ThrowableHighlighting {
     public static final TextAttributesKey THROWABLE_IMPORT =
             TextAttributesKey.createTextAttributesKey("THROWABLE_IMPORT", THROWABLE_CLASS);
 
+    public static final TextAttributesKey THROWABLE_IMPORT_CHECKED =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_IMPORT_CHECKED", THROWABLE_IMPORT);
+
+    public static final TextAttributesKey THROWABLE_IMPORT_RUNTIME_EXCEPTION =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_IMPORT_RUNTIME_EXCEPTION", THROWABLE_IMPORT);
+
+    public static final TextAttributesKey THROWABLE_IMPORT_ERROR =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_IMPORT_ERROR", THROWABLE_IMPORT);
+
     public static final TextAttributesKey THROWABLE_CATCH =
             TextAttributesKey.createTextAttributesKey("THROWABLE_CATCH", THROWABLE_CLASS);
 
@@ -46,6 +55,15 @@ public final class ThrowableHighlighting {
 
     public static final TextAttributesKey THROWABLE_JAVADOC =
             TextAttributesKey.createTextAttributesKey("THROWABLE_JAVADOC", THROWABLE_CLASS);
+
+    public static final TextAttributesKey THROWABLE_JAVADOC_CHECKED =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_JAVADOC_CHECKED", THROWABLE_JAVADOC);
+
+    public static final TextAttributesKey THROWABLE_JAVADOC_RUNTIME_EXCEPTION =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_JAVADOC_RUNTIME_EXCEPTION", THROWABLE_JAVADOC);
+
+    public static final TextAttributesKey THROWABLE_JAVADOC_ERROR =
+            TextAttributesKey.createTextAttributesKey("THROWABLE_JAVADOC_ERROR", THROWABLE_JAVADOC);
 
     private ThrowableHighlighting() {}
 }

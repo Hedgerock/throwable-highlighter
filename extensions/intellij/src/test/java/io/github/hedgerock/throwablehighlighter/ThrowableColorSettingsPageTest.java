@@ -13,20 +13,6 @@ public final class ThrowableColorSettingsPageTest extends TestCase {
 
     private final ThrowableColorSettingsPage page = new ThrowableColorSettingsPage();
 
-    public void testShouldMapTagToThrowableJavadocHighlighting() {
-        Map<String, TextAttributesKey> highlighting = page.getAdditionalHighlightingTagToDescriptorMap();
-        assertEquals(ThrowableHighlighting.THROWABLE_JAVADOC, highlighting.get("throwableJavadoc"));
-    }
-
-    public void testShouldContainBothJavadocExceptionTagsInDemoText() {
-        String demoText = page.getDemoText();
-
-        assertTrue(demoText.contains("@throws <throwableJavadoc>ApplicationException</throwableJavadoc>"));
-
-        assertTrue(
-                demoText.contains("@exception java.lang.<throwableJavadoc>IllegalStateException</throwableJavadoc>"));
-    }
-
     public void testShouldUseJavaSyntaxHighlighting() {
         assertTrue(page.getHighlighter().getTokenHighlights(JavaTokenType.PUBLIC_KEYWORD).length > 0);
 
@@ -49,18 +35,26 @@ public final class ThrowableColorSettingsPageTest extends TestCase {
         assertTrue(demoText.contains("<throwableThrowsError>ApplicationError</throwableThrowsError>"));
     }
 
-    public void testShouldContainThrowableImportTagInDemoText() {
+    public void testShouldPreviewImportAndJavadocCategories() {
+        Map<String, TextAttributesKey> expected = Map.of(
+                "throwableImportChecked", ThrowableHighlighting.THROWABLE_IMPORT_CHECKED,
+                "throwableImportRuntimeException", ThrowableHighlighting.THROWABLE_IMPORT_RUNTIME_EXCEPTION,
+                "throwableImportError", ThrowableHighlighting.THROWABLE_IMPORT_ERROR,
+                "throwableJavadocChecked", ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED,
+                "throwableJavadocRuntimeException", ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION,
+                "throwableJavadocError", ThrowableHighlighting.THROWABLE_JAVADOC_ERROR);
+
+        Map<String, TextAttributesKey> highlighting = page.getAdditionalHighlightingTagToDescriptorMap();
         String demoText = page.getDemoText();
 
-        assertTrue(demoText.contains("<throwableImport>"));
-        assertTrue(demoText.contains("</throwableImport>"));
-    }
+        expected.forEach((tag, key) -> {
+            assertSame(tag, key, highlighting.get(tag));
+            assertTrue(tag, demoText.contains("<" + tag + ">"));
+            assertTrue(tag, demoText.contains("</" + tag + ">"));
+        });
 
-    public void testShouldMapDemoTagToThrowableImportHighlighting() {
-        Map<String, TextAttributesKey> highlighting = page.getAdditionalHighlightingTagToDescriptorMap();
-
-        assertNotNull(highlighting);
-        assertEquals(ThrowableHighlighting.THROWABLE_IMPORT, highlighting.get("throwableImport"));
+        assertTrue(demoText.contains("@throws <throwableJavadocChecked>CheckedException"));
+        assertTrue(demoText.contains("@exception java.lang.<throwableJavadocRuntimeException>IllegalStateException"));
     }
 
     public void testShouldExposeCatalogStylesAsDescriptors() {
@@ -84,7 +78,7 @@ public final class ThrowableColorSettingsPageTest extends TestCase {
 
         Map<String, TextAttributesKey> tags = page.getAdditionalHighlightingTagToDescriptorMap();
 
-        assertEquals(11, tags.size());
+        assertEquals(15, tags.size());
         assertTrue(descriptorKeys.containsAll(tags.values()));
     }
 

@@ -12,9 +12,28 @@ import org.jdom.Element;
 public final class ThrowableColorSchemeTest extends BasePlatformTestCase {
 
     public void testShouldRestoreSavedThrowsAttributesAndKeepCategoryOverride() {
+        assertRestoresSavedBaseAttributes(ThrowableHighlightingContext.THROWS);
+    }
+
+    public void testShouldRestoreSavedImportAttributesAndKeepCategoryOverride() {
+        assertRestoresSavedBaseAttributes(ThrowableHighlightingContext.IMPORT);
+    }
+
+    public void testShouldRestoreSavedJavadocAttributesAndKeepCategoryOverride() {
+        assertRestoresSavedBaseAttributes(ThrowableHighlightingContext.JAVADOC);
+    }
+
+    private void assertRestoresSavedBaseAttributes(ThrowableHighlightingContext context) {
+        var styles = ThrowableHighlightingStyles.forContext(context);
+        var baseKey = styles.baseStyleDefinition().attributesKey();
+        var checkedKey = styles.categoryStyle(ThrowableCategory.CHECKED).attributesKey();
+        var runtimeKey =
+                styles.categoryStyle(ThrowableCategory.RUNTIME_EXCEPTION).attributesKey();
+        var errorKey = styles.categoryStyle(ThrowableCategory.ERROR).attributesKey();
+
         EditorColorsSchemeImpl original = createScheme();
         TextAttributes base = createAttributes(0x123456, Font.BOLD);
-        original.setAttributes(ThrowableHighlighting.THROWABLE_THROWS, base);
+        original.setAttributes(baseKey, base);
 
         Element savedScheme = new Element("scheme");
         original.writeExternal(savedScheme);
@@ -22,16 +41,16 @@ public final class ThrowableColorSchemeTest extends BasePlatformTestCase {
         EditorColorsSchemeImpl restored = createScheme();
         restored.readExternal(savedScheme);
 
-        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_CHECKED));
-        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION));
-        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_ERROR));
+        assertEquals(base, restored.getAttributes(checkedKey));
+        assertEquals(base, restored.getAttributes(runtimeKey));
+        assertEquals(base, restored.getAttributes(errorKey));
 
         TextAttributes custom = createAttributes(0x654321, Font.ITALIC);
-        restored.setAttributes(ThrowableHighlighting.THROWABLE_THROWS_CHECKED, custom);
+        restored.setAttributes(checkedKey, custom);
 
-        assertEquals(custom, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_CHECKED));
-        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION));
-        assertEquals(base, restored.getAttributes(ThrowableHighlighting.THROWABLE_THROWS_ERROR));
+        assertEquals(custom, restored.getAttributes(checkedKey));
+        assertEquals(base, restored.getAttributes(runtimeKey));
+        assertEquals(base, restored.getAttributes(errorKey));
     }
 
     public void testShouldApplySavedCatchAttributesToEveryCategory() {

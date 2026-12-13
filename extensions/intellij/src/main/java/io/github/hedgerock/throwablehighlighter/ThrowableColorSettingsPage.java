@@ -42,40 +42,44 @@ public final class ThrowableColorSettingsPage implements ColorSettingsPage {
     @Override
     public @NonNls @NotNull String getDemoText() {
         return """
-    import java.io.<throwableImport>IOException</throwableImport>;
+        import java.io.<throwableImportError>IOError</throwableImportError>;
+        import java.io.<throwableImportChecked>IOException</throwableImportChecked>;
+        import java.io.<throwableImportRuntimeException>UncheckedIOException</throwableImportRuntimeException>;
 
-    final class Example {
-        /**
-         * @throws <throwableJavadoc>ApplicationException</throwableJavadoc> on failure
-         * @exception java.lang.<throwableJavadoc>IllegalStateException</throwableJavadoc> if the state is invalid
-         */
-        void execute(<throwableChecked>CheckedException</throwableChecked> failure)
-                throws <throwableThrowsChecked>CheckedException</throwableThrowsChecked>,
-                        <throwableThrowsRuntimeException>ApplicationException</throwableThrowsRuntimeException>,
-                        <throwableThrowsError>ApplicationError</throwableThrowsError> {
-            try {
-                throw failure;
-            } catch (<throwableCatchChecked>CheckedException</throwableCatchChecked>
-                    | <throwableCatchRuntimeException>ApplicationException</throwableCatchRuntimeException> exception) {
-                throw exception;
-            } catch (<throwableCatchError>ApplicationError</throwableCatchError> error) {
-                throw error;
+        final class Example {
+
+            /**
+             * @throws <throwableJavadocChecked>CheckedException</throwableJavadocChecked> if execution fails
+             * @exception java.lang.<throwableJavadocRuntimeException>IllegalStateException</throwableJavadocRuntimeException> if the state is invalid
+             * @throws <throwableJavadocError>ApplicationError</throwableJavadocError> if recovery fails
+             */
+            void execute(<throwableChecked>CheckedException</throwableChecked> failure)
+                    throws <throwableThrowsChecked>CheckedException</throwableThrowsChecked>,
+                           <throwableThrowsRuntimeException>ApplicationException</throwableThrowsRuntimeException>,
+                           <throwableThrowsError>ApplicationError</throwableThrowsError> {
+                try {
+                    throw failure;
+                } catch (<throwableCatchChecked>CheckedException</throwableCatchChecked>
+                         | <throwableCatchRuntimeException>ApplicationException</throwableCatchRuntimeException> exception) {
+                    throw exception;
+                } catch (<throwableCatchError>ApplicationError</throwableCatchError> error) {
+                    throw error;
+                }
             }
         }
-    }
 
-    final class <throwableChecked>CheckedException</throwableChecked>
-            extends <throwableChecked>IOException</throwableChecked> {
-    }
+        final class <throwableChecked>CheckedException</throwableChecked>
+                extends <throwableChecked>IOException</throwableChecked> {
+        }
 
-    final class <throwableRuntimeException>ApplicationException</throwableRuntimeException>
-            extends <throwableRuntimeException>RuntimeException</throwableRuntimeException> {
-    }
+        final class <throwableRuntimeException>ApplicationException</throwableRuntimeException>
+                extends <throwableRuntimeException>RuntimeException</throwableRuntimeException> {
+        }
 
-    final class <throwableError>ApplicationError</throwableError>
-            extends <throwableError>Error</throwableError> {
-    }
-    """;
+        final class <throwableError>ApplicationError</throwableError>
+                extends <throwableError>Error</throwableError> {
+        }
+        """;
     }
 
     @Override

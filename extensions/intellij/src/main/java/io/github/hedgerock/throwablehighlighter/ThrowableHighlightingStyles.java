@@ -29,7 +29,23 @@ final class ThrowableHighlightingStyles {
                                     "Class//Error", ThrowableHighlighting.THROWABLE_ERROR, "throwableError"))),
             ThrowableHighlightingContext.IMPORT,
             new ContextStyles(
-                    new StyleDefinition("Import", ThrowableHighlighting.THROWABLE_IMPORT, "throwableImport"), Map.of()),
+                    new StyleDefinition("Import//Base attributes", ThrowableHighlighting.THROWABLE_IMPORT, null),
+                    Map.of(
+                            ThrowableCategory.CHECKED,
+                            new StyleDefinition(
+                                    "Import//Checked",
+                                    ThrowableHighlighting.THROWABLE_IMPORT_CHECKED,
+                                    "throwableImportChecked"),
+                            ThrowableCategory.RUNTIME_EXCEPTION,
+                            new StyleDefinition(
+                                    "Import//Runtime exception",
+                                    ThrowableHighlighting.THROWABLE_IMPORT_RUNTIME_EXCEPTION,
+                                    "throwableImportRuntimeException"),
+                            ThrowableCategory.ERROR,
+                            new StyleDefinition(
+                                    "Import//Error",
+                                    ThrowableHighlighting.THROWABLE_IMPORT_ERROR,
+                                    "throwableImportError"))),
             ThrowableHighlightingContext.CATCH,
             new ContextStyles(
                     new StyleDefinition("Catch//Base attributes", ThrowableHighlighting.THROWABLE_CATCH, null),
@@ -70,8 +86,23 @@ final class ThrowableHighlightingStyles {
                                     "throwableThrowsError"))),
             ThrowableHighlightingContext.JAVADOC,
             new ContextStyles(
-                    new StyleDefinition("Javadoc", ThrowableHighlighting.THROWABLE_JAVADOC, "throwableJavadoc"),
-                    Map.of()));
+                    new StyleDefinition("Javadoc//Base attributes", ThrowableHighlighting.THROWABLE_JAVADOC, null),
+                    Map.of(
+                            ThrowableCategory.CHECKED,
+                            new StyleDefinition(
+                                    "Javadoc//Checked",
+                                    ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED,
+                                    "throwableJavadocChecked"),
+                            ThrowableCategory.RUNTIME_EXCEPTION,
+                            new StyleDefinition(
+                                    "Javadoc//Runtime exception",
+                                    ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION,
+                                    "throwableJavadocRuntimeException"),
+                            ThrowableCategory.ERROR,
+                            new StyleDefinition(
+                                    "Javadoc//Error",
+                                    ThrowableHighlighting.THROWABLE_JAVADOC_ERROR,
+                                    "throwableJavadocError"))));
 
     private static final List<StyleDefinition> ALL_STYLE_DEFINITIONS = Arrays.stream(
                     ThrowableHighlightingContext.values())

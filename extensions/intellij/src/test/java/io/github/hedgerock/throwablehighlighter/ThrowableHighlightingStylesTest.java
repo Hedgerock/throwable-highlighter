@@ -59,17 +59,16 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                 styles.categoryStyle(ThrowableCategory.ERROR).attributesKey());
     }
 
-    public void testShouldUseCategoriesForClassCatchAndThrows() {
-        Set<ThrowableHighlightingContext> categorized = Set.of(
-                ThrowableHighlightingContext.CLASS,
-                ThrowableHighlightingContext.CATCH,
-                ThrowableHighlightingContext.THROWS);
+    public void testShouldExposeAllCategoriesForEveryContext() {
+        Set<ThrowableCategory> expected = Set.of(ThrowableCategory.values());
 
         for (ThrowableHighlightingContext context : ThrowableHighlightingContext.values()) {
             assertEquals(
                     context.name(),
-                    categorized.contains(context),
-                    ThrowableHighlightingStyles.forContext(context).hasCategories());
+                    expected,
+                    ThrowableHighlightingStyles.forContext(context)
+                            .categoryStyles()
+                            .keySet());
         }
     }
 
@@ -79,7 +78,10 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                 Map.entry("THROWABLE_CHECKED", "Class//Checked"),
                 Map.entry("THROWABLE_RUNTIME_EXCEPTION", "Class//Runtime exception"),
                 Map.entry("THROWABLE_ERROR", "Class//Error"),
-                Map.entry("THROWABLE_IMPORT", "Import"),
+                Map.entry("THROWABLE_IMPORT", "Import//Base attributes"),
+                Map.entry("THROWABLE_IMPORT_CHECKED", "Import//Checked"),
+                Map.entry("THROWABLE_IMPORT_RUNTIME_EXCEPTION", "Import//Runtime exception"),
+                Map.entry("THROWABLE_IMPORT_ERROR", "Import//Error"),
                 Map.entry("THROWABLE_CATCH", "Catch//Base attributes"),
                 Map.entry("THROWABLE_CATCH_CHECKED", "Catch//Checked"),
                 Map.entry("THROWABLE_CATCH_RUNTIME_EXCEPTION", "Catch//Runtime exception"),
@@ -88,7 +90,10 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                 Map.entry("THROWABLE_THROWS_CHECKED", "Throws//Checked"),
                 Map.entry("THROWABLE_THROWS_RUNTIME_EXCEPTION", "Throws//Runtime exception"),
                 Map.entry("THROWABLE_THROWS_ERROR", "Throws//Error"),
-                Map.entry("THROWABLE_JAVADOC", "Javadoc"));
+                Map.entry("THROWABLE_JAVADOC", "Javadoc//Base attributes"),
+                Map.entry("THROWABLE_JAVADOC_CHECKED", "Javadoc//Checked"),
+                Map.entry("THROWABLE_JAVADOC_RUNTIME_EXCEPTION", "Javadoc//Runtime exception"),
+                Map.entry("THROWABLE_JAVADOC_ERROR", "Javadoc//Error"));
 
         List<ThrowableHighlightingStyles.StyleDefinition> styleDefinitions = ThrowableHighlightingStyles.allStyles();
 
@@ -97,7 +102,7 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                         styleDefinition -> styleDefinition.attributesKey().getExternalName(),
                         ThrowableHighlightingStyles.StyleDefinition::settingsPath));
 
-        assertEquals(14, styleDefinitions.size());
+        assertEquals(expected.size(), styleDefinitions.size());
         assertEquals(expected, actual);
     }
 
@@ -106,14 +111,18 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
                 Map.entry("throwableChecked", "THROWABLE_CHECKED"),
                 Map.entry("throwableRuntimeException", "THROWABLE_RUNTIME_EXCEPTION"),
                 Map.entry("throwableError", "THROWABLE_ERROR"),
-                Map.entry("throwableImport", "THROWABLE_IMPORT"),
+                Map.entry("throwableImportChecked", "THROWABLE_IMPORT_CHECKED"),
+                Map.entry("throwableImportRuntimeException", "THROWABLE_IMPORT_RUNTIME_EXCEPTION"),
+                Map.entry("throwableImportError", "THROWABLE_IMPORT_ERROR"),
                 Map.entry("throwableCatchChecked", "THROWABLE_CATCH_CHECKED"),
                 Map.entry("throwableCatchRuntimeException", "THROWABLE_CATCH_RUNTIME_EXCEPTION"),
                 Map.entry("throwableCatchError", "THROWABLE_CATCH_ERROR"),
                 Map.entry("throwableThrowsChecked", "THROWABLE_THROWS_CHECKED"),
                 Map.entry("throwableThrowsRuntimeException", "THROWABLE_THROWS_RUNTIME_EXCEPTION"),
                 Map.entry("throwableThrowsError", "THROWABLE_THROWS_ERROR"),
-                Map.entry("throwableJavadoc", "THROWABLE_JAVADOC"));
+                Map.entry("throwableJavadocChecked", "THROWABLE_JAVADOC_CHECKED"),
+                Map.entry("throwableJavadocRuntimeException", "THROWABLE_JAVADOC_RUNTIME_EXCEPTION"),
+                Map.entry("throwableJavadocError", "THROWABLE_JAVADOC_ERROR"));
 
         Map<String, String> actual = ThrowableHighlightingStyles.allStyles().stream()
                 .filter(styleDefinition -> styleDefinition.previewTag() != null)
@@ -147,14 +156,5 @@ public final class ThrowableHighlightingStylesTest extends TestCase {
 
         Assert.assertThrows(
                 UnsupportedOperationException.class, () -> copy.categoryStyles().clear());
-    }
-
-    public void testShouldRejectCategoriesForPlainContexts() {
-        for (ThrowableHighlightingContext context :
-                List.of(ThrowableHighlightingContext.IMPORT, ThrowableHighlightingContext.JAVADOC)) {
-            Assert.assertThrows(
-                    IllegalArgumentException.class,
-                    () -> ThrowableHighlightingStyles.forContext(context).categoryStyle(ThrowableCategory.CHECKED));
-        }
     }
 }

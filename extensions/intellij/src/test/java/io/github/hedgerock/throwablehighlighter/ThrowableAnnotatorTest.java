@@ -28,6 +28,16 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
             ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION,
             ThrowableHighlighting.THROWABLE_THROWS_ERROR);
 
+    private static final List<TextAttributesKey> IMPORT_HIGHLIGHT_KEYS = List.of(
+            ThrowableHighlighting.THROWABLE_IMPORT_CHECKED,
+            ThrowableHighlighting.THROWABLE_IMPORT_RUNTIME_EXCEPTION,
+            ThrowableHighlighting.THROWABLE_IMPORT_ERROR);
+
+    private static final List<TextAttributesKey> JAVADOC_HIGHLIGHT_KEYS = List.of(
+            ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED,
+            ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION,
+            ThrowableHighlighting.THROWABLE_JAVADOC_ERROR);
+
     @Override
     protected @NotNull LightProjectDescriptor getProjectDescriptor() {
         return JAVA_21;
@@ -43,6 +53,34 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         Disposer.register(getTestRootDisposable(), () -> settings.loadState(originalState));
 
         settings.loadState(new ThrowableHighlightingSettings.SettingsState());
+    }
+
+    public void testShouldUseCategoryKeysForImportsAndJavadoc() {
+        configureJava("""
+        import java.io.IOException;
+        import java.lang.IllegalStateException;
+        import java.lang.AssertionError;
+
+        class Example {
+            /**
+             * @throws java.io.IOException if reading fails
+             * @exception IllegalStateException if the state is invalid
+             * @throws AssertionError if an invariant fails
+             */
+            void execute() throws IOException {
+            }
+        }
+        """);
+
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT_CHECKED, "IOException"));
+        assertEquals(
+                1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT_RUNTIME_EXCEPTION, "IllegalStateException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT_ERROR, "AssertionError"));
+
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED, "IOException"));
+        assertEquals(
+                1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "IllegalStateException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_ERROR, "AssertionError"));
     }
 
     public void testShouldKeepResolvedCatchAlternativeWhenAnotherTypeIsUnresolved() {
@@ -104,7 +142,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_CHECKED, "IOException"));
 
         assertEquals(1, countClassHighlights());
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT, "IOException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT_CHECKED, "IOException"));
     }
 
     public void testShouldRestoreCatchHighlightingWithoutChangingOtherContexts() {
@@ -118,9 +156,9 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
 
         assertEquals(3, countClassHighlights("IOException"));
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT, "IOException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT_CHECKED, "IOException"));
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "IOException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED, "IOException"));
 
         assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_THROWS_CHECKED, "IOException"));
 
@@ -145,7 +183,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "Throwable"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED, "Throwable"));
 
         assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_THROWS_CHECKED, "Throwable"));
 
@@ -168,15 +206,20 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(
+                1,
+                countHighlights(
+                        ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION,
+                        "NestedException",
+                        HighlightSeverity.INFORMATION));
 
         assertEquals(1, countClassHighlights("OuterException"));
 
         assertEquals(1, countClassHighlights("NestedException"));
 
         HighlightInfo javadocHighlight = myFixture.doHighlighting().stream()
-                .filter(highlightInfo ->
-                        ThrowableHighlighting.THROWABLE_JAVADOC.equals(highlightInfo.forcedTextAttributesKey))
+                .filter(info ->
+                        ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION.equals(info.forcedTextAttributesKey))
                 .findFirst()
                 .orElseThrow();
 
@@ -194,11 +237,10 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
 
         assertEquals(3, countClassHighlights("IOException"));
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT, "IOException"));
-
         assertEquals(
                 1,
-                countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "IOException", HighlightSeverity.INFORMATION));
+                countHighlights(
+                        ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED, "IOException", HighlightSeverity.INFORMATION));
 
         assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_THROWS_CHECKED, "IOException"));
 
@@ -216,8 +258,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 }
                 """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
-
+        assertEquals(0, countJavadocHighlights());
         assertEquals(0, countClassHighlights());
     }
 
@@ -232,7 +273,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 }
                 """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(0, countJavadocHighlights());
 
         assertEquals(0, countClassHighlights());
     }
@@ -250,7 +291,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 }
                 """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(0, countJavadocHighlights());
 
         assertEquals(0, countClassHighlights());
     }
@@ -268,7 +309,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 }
                 """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(0, countJavadocHighlights());
 
         assertEquals(0, countClassHighlights());
     }
@@ -285,7 +326,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 }
                 """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(0, countJavadocHighlights());
 
         assertEquals(0, countClassHighlights());
     }
@@ -307,7 +348,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(0, countJavadocHighlights());
 
         assertEquals(2, countClassHighlights("RuntimeException"));
 
@@ -327,13 +368,14 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(3, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "RuntimeException"));
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "RuntimeException"));
+        assertEquals(
+                1,
+                countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "IllegalArgumentException"));
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "IllegalArgumentException"));
-
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "IllegalStateException"));
+        assertEquals(
+                1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "IllegalStateException"));
 
         assertEquals(0, countClassHighlights());
     }
@@ -355,7 +397,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "CustomException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "CustomException"));
 
         assertEquals(1, countClassHighlights("CustomException"));
     }
@@ -374,7 +416,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "CustomException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "CustomException"));
 
         assertEquals(1, countClassHighlights("CustomException"));
     }
@@ -390,7 +432,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "RuntimeException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "RuntimeException"));
 
         assertEquals(0, countClassHighlights("RuntimeException"));
     }
@@ -406,7 +448,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         }
         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "RuntimeException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "RuntimeException"));
 
         assertEquals(0, countClassHighlights("RuntimeException"));
     }
@@ -533,7 +575,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                         }
                         """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT));
+        assertEquals(0, countImportHighlights());
     }
 
     public void testShouldHighlightExplicitThrowableImport() {
@@ -544,11 +586,12 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                         }
                         """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT));
         assertEquals(
                 1,
                 countHighlights(
-                        ThrowableHighlighting.THROWABLE_IMPORT, "Throwable", HighlightSeverity.TEXT_ATTRIBUTES));
+                        ThrowableHighlighting.THROWABLE_IMPORT_CHECKED,
+                        "Throwable",
+                        HighlightSeverity.TEXT_ATTRIBUTES));
     }
 
     public void testShouldNotHighlightRegularImport() {
@@ -559,7 +602,7 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                         }
                         """);
 
-        assertEquals(0, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT));
+        assertEquals(0, countImportHighlights());
     }
 
     public void testShouldHighlightExplicitThrowableSubclassImport() {
@@ -570,11 +613,12 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 }
                 """);
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_IMPORT));
         assertEquals(
                 1,
                 countHighlights(
-                        ThrowableHighlighting.THROWABLE_IMPORT, "IOException", HighlightSeverity.TEXT_ATTRIBUTES));
+                        ThrowableHighlighting.THROWABLE_IMPORT_CHECKED,
+                        "IOException",
+                        HighlightSeverity.TEXT_ATTRIBUTES));
     }
 
     public void testThrowableImportInheritsThrowableClassColor() {
@@ -739,7 +783,8 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 countHighlights(
                         ThrowableHighlighting.THROWABLE_THROWS_RUNTIME_EXCEPTION, "UnsupportedOperationException"));
 
-        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC, "IllegalStateException"));
+        assertEquals(
+                1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "IllegalStateException"));
 
         assertEquals(1, countClassHighlights());
 
@@ -906,6 +951,14 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
                 .count();
     }
 
+    private long countImportHighlights() {
+        return countHighlights(IMPORT_HIGHLIGHT_KEYS, null, null);
+    }
+
+    private long countJavadocHighlights() {
+        return countHighlights(JAVADOC_HIGHLIGHT_KEYS, null, null);
+    }
+
     private void configureIOExceptionContexts() {
         configureJava("""
         import java.io.IOException;
@@ -953,20 +1006,21 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
             List<TextAttributesKey> keys = switch (context) {
                 case CLASS -> CLASS_HIGHLIGHT_KEYS;
                 case CATCH -> CATCH_HIGHLIGHT_KEYS;
-                case IMPORT -> List.of(ThrowableHighlighting.THROWABLE_IMPORT);
+                case IMPORT -> IMPORT_HIGHLIGHT_KEYS;
                 case THROWS -> THROWS_HIGHLIGHT_KEYS;
-                case JAVADOC -> List.of(ThrowableHighlighting.THROWABLE_JAVADOC);
+                case JAVADOC -> JAVADOC_HIGHLIGHT_KEYS;
             };
 
-            boolean classOrThrows =
-                    context == ThrowableHighlightingContext.CLASS || context == ThrowableHighlightingContext.THROWS;
-
-            long enabledCount = classOrThrows ? 3 : 1;
             long actualCount = highlights.stream()
                     .filter(info -> info.forcedTextAttributesKey != null && keys.contains(info.forcedTextAttributesKey))
                     .count();
 
-            assertEquals(context.name(), context == selectedContext ? 0 : enabledCount, actualCount);
+            long enabledCount = switch (context) {
+                case CLASS, THROWS -> 3L;
+                case CATCH, IMPORT, JAVADOC -> 1L;
+            };
+
+            assertEquals(context.name(), context == selectedContext ? 0L : enabledCount, actualCount);
         }
     }
 
