@@ -331,28 +331,66 @@ public final class ThrowableAnnotatorTest extends LightJavaCodeInsightFixtureTes
         assertEquals(0, countClassHighlights());
     }
 
-    public void testShouldKeepOtherJavadocReferencesOutsidePluginHighlighting() {
+    public void testShouldHighlightInlineJavadocLinksForClassesMethodsAndConstructors() {
+        configureJava("""
+        /** See {@link java.io.IOException read failure}. */
+        class Example {
+            /** See {@linkplain IllegalStateException state failure}. */
+            Example() {
+            }
+
+            /**
+             * @return a {@link AssertionError}
+             */
+            AssertionError execute() {
+                return null;
+            }
+        }
+        """);
+
+        assertEquals(3, countJavadocHighlights());
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_CHECKED, "IOException"));
+        assertEquals(
+                1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_RUNTIME_EXCEPTION, "IllegalStateException"));
+        assertEquals(1, countHighlights(ThrowableHighlighting.THROWABLE_JAVADOC_ERROR, "AssertionError"));
+        assertEquals(1, countClassHighlights("AssertionError"));
+    }
+
+    public void testShouldKeepUnsupportedJavadocLinksOutsidePluginHighlighting() {
         configureJava("""
         class Example {
+            /** See {@link RuntimeException}. */
+            private int retries;
+
             /**
-             * Uses {@link RuntimeException}
-             * and {@linkplain IllegalStateException}.
+             * See {@link RuntimeException#getMessage()}.
+             * See {@linkplain RuntimeException#RuntimeException()}.
+             * See {@link String} and {@link MissingException}.
              *
-             * @param exception a {@link RuntimeException}
-             * @return a {@link RuntimeException}
              * @see RuntimeException
              */
-            RuntimeException execute(RuntimeException exception) {
-                return exception;
+            void execute() {
             }
         }
         """);
 
         assertEquals(0, countJavadocHighlights());
+        assertEquals(0, countClassHighlights("RuntimeException"));
+    }
 
-        assertEquals(2, countClassHighlights("RuntimeException"));
+    public void testShouldUseJavaSourceForInlineJavadocLinks() {
+        ThrowableHighlightingSettings.getInstance()
+                .setHighlightingSource(ThrowableHighlightingContext.JAVADOC, ThrowableHighlightingSource.JAVA);
 
-        assertEquals(0, countClassHighlights("IllegalStateException"));
+        configureJava("""
+        /** See {@link IllegalStateException}. */
+        class Example {
+            private IllegalStateException failure;
+        }
+        """);
+
+        assertEquals(0, countJavadocHighlights());
+        assertEquals(1, countClassHighlights("IllegalStateException"));
     }
 
     public void testShouldUseJavadocContextForEveryExceptionTag() {

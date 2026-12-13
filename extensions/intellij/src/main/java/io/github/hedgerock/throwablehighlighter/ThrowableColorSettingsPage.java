@@ -49,6 +49,8 @@ public final class ThrowableColorSettingsPage implements ColorSettingsPage {
         final class Example {
 
             /**
+             * See {@link java.io.<throwableJavadocChecked>IOException</throwableJavadocChecked> read failures}.
+             *
              * @throws <throwableJavadocChecked>CheckedException</throwableJavadocChecked> if execution fails
              * @exception java.lang.<throwableJavadocRuntimeException>IllegalStateException</throwableJavadocRuntimeException> if the state is invalid
              * @throws <throwableJavadocError>ApplicationError</throwableJavadocError> if recovery fails

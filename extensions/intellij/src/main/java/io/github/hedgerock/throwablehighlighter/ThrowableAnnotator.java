@@ -106,18 +106,34 @@ public final class ThrowableAnnotator implements Annotator {
     }
 
     private void annotateJavadocTag(PsiDocTag docTag, AnnotationHolder annotationHolder) {
-        if (docTag instanceof PsiInlineDocTag || !(docTag.getContainingComment().getOwner() instanceof PsiMethod)) {
-            return;
-        }
-
         String tagName = docTag.getName();
+        PsiElement referenceContainer;
 
-        if (!"throws".equals(tagName) && !"exception".equals(tagName)) {
-            return;
+        if (docTag instanceof PsiInlineDocTag) {
+            if (!"link".equals(tagName) && !"linkplain".equals(tagName)) {
+                return;
+            }
+
+            PsiElement owner = docTag.getContainingComment().getOwner();
+            if (!(owner instanceof PsiClass) && !(owner instanceof PsiMethod)) {
+                return;
+            }
+
+            referenceContainer = docTag;
+        } else {
+            if (!"throws".equals(tagName) && !"exception".equals(tagName)) {
+                return;
+            }
+
+            if (!(docTag.getContainingComment().getOwner() instanceof PsiMethod)) {
+                return;
+            }
+
+            referenceContainer = docTag.getValueElement();
         }
 
         PsiDocReferenceHolder referenceHolder =
-                PsiTreeUtil.getChildOfType(docTag.getValueElement(), PsiDocReferenceHolder.class);
+                PsiTreeUtil.getChildOfType(referenceContainer, PsiDocReferenceHolder.class);
 
         if (referenceHolder == null) {
             return;

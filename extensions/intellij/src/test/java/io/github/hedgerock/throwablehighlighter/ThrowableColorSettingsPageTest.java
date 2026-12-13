@@ -55,6 +55,8 @@ public final class ThrowableColorSettingsPageTest extends TestCase {
 
         assertTrue(demoText.contains("@throws <throwableJavadocChecked>CheckedException"));
         assertTrue(demoText.contains("@exception java.lang.<throwableJavadocRuntimeException>IllegalStateException"));
+        assertTrue(demoText.contains(
+                "{@link java.io.<throwableJavadocChecked>IOException</throwableJavadocChecked> read failures}"));
     }
 
     public void testShouldExposeCatalogStylesAsDescriptors() {
