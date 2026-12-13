@@ -6,6 +6,8 @@ The project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-13
+
 ### Added
 
 - Separate color scheme attributes for checked types, runtime exceptions, and
@@ -114,6 +116,7 @@ The project follows Semantic Versioning.
 - Configurable highlighting through the IntelliJ IDEA color scheme.
 
 [Unreleased]: https://github.com/Hedgerock/throwable-highlighter/compare/intellij-v1.6.0...HEAD
+[1.8.0]: https://github.com/Hedgerock/throwable-highlighter/compare/v1.7.0...intellij-v1.8.0
 [1.7.0]: https://github.com/Hedgerock/throwable-highlighter/compare/v1.6.0...intellij-v1.7.0
 [1.6.0]: https://github.com/Hedgerock/throwable-highlighter/compare/v1.5.0...intellij-v1.6.0
 [1.5.0]: https://github.com/Hedgerock/throwable-highlighter/compare/v1.4.0...v1.5.0

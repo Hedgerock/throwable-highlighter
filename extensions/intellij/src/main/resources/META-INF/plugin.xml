@@ -37,6 +37,19 @@
 
     <change-notes>
         <![CDATA[
+    <h3>1.8.0</h3>
+    <ul>
+        <li>
+            Adds separate color scheme attributes for checked types, runtime
+            exceptions, and errors in explicit imports and Javadoc. The new
+            categories inherit existing Import and Javadoc attributes by default.
+        </li>
+        <li>
+            Highlights links to Throwable classes in Javadoc <code>{@link}</code>
+            and <code>{@linkplain}</code> tags on classes, methods, and constructors.
+        </li>
+    </ul>
+
     <h3>1.7.0</h3>
     <ul>
         <li>
