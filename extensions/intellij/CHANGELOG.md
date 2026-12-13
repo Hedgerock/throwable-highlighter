@@ -6,6 +6,14 @@ The project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Separate color scheme attributes for checked types, runtime exceptions, and
+  errors in explicit imports and Javadoc. The new categories inherit your
+  existing `Import` and `Javadoc` attributes by default.
+- Highlighting for links to Throwable classes in Javadoc `{@link}` and
+  `{@linkplain}` tags on classes, methods, and constructors.
+
 ## [1.7.0] - 2026-11-29
 
 ### Added

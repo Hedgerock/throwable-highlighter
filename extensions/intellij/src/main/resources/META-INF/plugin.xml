@@ -8,29 +8,20 @@
     Highlights <code>Throwable</code> and Java classes that inherit from it.
 
     <p>
-        Highlights class declarations and references, class names in explicit
-        imports, types in <code>catch</code> parameters and <code>throws</code>
-        clauses, and class names in Javadoc <code>@throws</code> and
-        <code>@exception</code> tags on methods and constructors.
-    </p>
-
-    <p>
-        Provides separate attributes for checked types, runtime exceptions, and
-        errors in class declarations and references, <code>catch</code> parameters,
-        and <code>throws</code> clauses.
+        Highlights class declarations and references, explicit imports, types in
+        <code>catch</code> parameters and <code>throws</code> clauses, and class names
+        in supported Javadoc references. Javadoc support covers <code>@throws</code>
+        and <code>@exception</code> on methods and constructors, and links to
+        Throwable classes in <code>{@link}</code> and <code>{@linkplain}</code>.
     </p>
 
     <p>
         Configure attributes under <b>Editor | Color Scheme | Throwable Highlighter</b>.
-        The <code>Class</code>, <code>Catch</code>, and <code>Throws</code> groups
-        contain base and category attributes. Separate settings are available for
-        <code>Import</code> and <code>Javadoc</code>.
-    </p>
-
-    <p>
-        Category attributes inherit their group's base attributes by default.
-        Catch and throws base attributes, import attributes, and Javadoc attributes
-        inherit class base attributes by default.
+        Each group provides base attributes and separate settings for checked types,
+        runtime exceptions, and errors. Category settings inherit their group's
+        base attributes by default. The base attributes of <code>Import</code>,
+        <code>Catch</code>, <code>Throws</code>, and <code>Javadoc</code> inherit
+        <code>Class</code> base attributes.
     </p>
 
     <p>

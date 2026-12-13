@@ -19,7 +19,11 @@ The preview uses custom category colors.
 - Highlights Throwable types in `catch` clauses with a separate configurable color.
 - Highlights Throwable types in `throws` clauses with a separate configurable color.
 - Highlights declarations and references to Throwable and its subclasses.
-- Highlights class names in Javadoc `@throws` and `@exception` tags with a separate configurable color.
+- Highlights Throwable class names in Javadoc `@throws` and `@exception` tags
+  and in `{@link}` and `{@linkplain}` links to classes.
+- Provides separate attributes for checked types, runtime exceptions, and
+  errors in class declarations and references, explicit imports, catch
+  parameters, throws clauses, and supported Javadoc references.
 - Supports custom exception classes and transitive inheritance.
 - Lets you choose between plugin and standard IDE highlighting for each context.
 - Highlights the class name in explicit imports of Throwable and its subclasses.
@@ -27,8 +31,6 @@ The preview uses custom category colors.
 - Provides configurable highlighting through the IDE color scheme.
 - Inherits standard Java class attributes through `Class > Base attributes` by default.
 - Supports inherited or custom attributes for individual categories and contexts.
-- Provides separate attributes for checked types, runtime exceptions, and errors
-  in class declarations and references, catch parameters, and throws clauses.
 
 ## IntelliJ Platform Configuration
 
@@ -36,13 +38,12 @@ Configure highlighting under:
 
 `Settings | Editor | Color Scheme | Throwable Highlighter`
 
-`Class`, `Catch`, and `Throws` each provide `Base attributes`, `Checked`,
-`Runtime exception`, and `Error`. Each type in a multi-catch parameter or a
-`throws` clause uses its category's attributes.
+`Class`, `Import`, `Catch`, `Throws`, and `Javadoc` each provide
+`Base attributes`, `Checked`, `Runtime exception`, and `Error`.
 
-Category settings inherit `Base attributes` from their group by default.
-`Catch > Base attributes`, `Throws > Base attributes`, `Import`, and `Javadoc`
-inherit `Class > Base attributes`.
+Category settings inherit their group's `Base attributes` by default.
+The base attributes of `Import`, `Catch`, `Throws`, and `Javadoc` inherit
+`Class > Base attributes`.
 
 Choose a source under `Settings | Tools | Throwable Highlighter`.
 

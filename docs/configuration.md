@@ -8,8 +8,8 @@
 Settings | Editor | Color Scheme | Throwable Highlighter
 ```
 
-Раздел содержит 14 настроек. Базовые атрибуты и настройки категорий объединены в группы `Class`, `Catch` и `Throws`.
-Для `Import` и `Javadoc` предусмотрены отдельные настройки.
+Раздел содержит 20 настроек в пяти группах. Каждая группа содержит базовые
+атрибуты и отдельные атрибуты трёх категорий.
 
 ```text
 Throwable Highlighter
@@ -24,12 +24,20 @@ Throwable Highlighter
 │  ├─ Error
 │  └─ Runtime exception
 ├─ Import
+│  ├─ Base attributes
+│  ├─ Checked
+│  ├─ Error
+│  └─ Runtime exception
 ├─ Throws
 │  ├─ Base attributes
 │  ├─ Checked
 │  ├─ Error
 │  └─ Runtime exception
 └─ Javadoc
+   ├─ Base attributes
+   ├─ Checked
+   ├─ Error
+   └─ Runtime exception
 ```
 
 Группировка определяет расположение настроек. Наследование атрибутов задаётся
@@ -64,9 +72,15 @@ Throwable Highlighter
 
 ### `Import`
 
-Настройка `Import` соответствует ключу `THROWABLE_IMPORT`.
+В явном нестатическом импорте подсвечивается простое имя импортируемого класса.
+Ключ категории наследует `Import > Base attributes`.
 
-Настройка применяется к имени класса в явном импорте.
+| Настройка                    | Цветовой ключ           |
+|------------------------------|-------------------------|
+| `Import > Base attributes`   | `THROWABLE_IMPORT`      |
+| `Import > Checked`           | `THROWABLE_IMPORT_CHECKED`    |
+| `Import > Runtime exception` | `THROWABLE_IMPORT_RUNTIME_EXCEPTION` |
+| `Import > Error`             | `THROWABLE_IMPORT_ERROR`      |
 
 ```java
 import java.io.IOException;
@@ -136,27 +150,34 @@ void execute() throws IOException {
 
 ### `Javadoc`
 
-Настройка `Javadoc` соответствует ключу `THROWABLE_JAVADOC`.
+| Настройка                     | Цветовой ключ                         |
+|-------------------------------|---------------------------------------|
+| `Javadoc > Base attributes`   | `THROWABLE_JAVADOC`                   |
+| `Javadoc > Checked`           | `THROWABLE_JAVADOC_CHECKED`           |
+| `Javadoc > Runtime exception` | `THROWABLE_JAVADOC_RUNTIME_EXCEPTION` |
+| `Javadoc > Error`             | `THROWABLE_JAVADOC_ERROR`             |
 
-Настройка применяется к имени класса `Throwable` или его наследника в блочных
-Javadoc-тегах `@throws` и `@exception` методов и конструкторов.
+Оформление применяется к именам типов в `@throws` и `@exception` методов
+и конструкторов, а также к ссылкам на классы в `{@link}` и `{@linkplain}`
+в Javadoc классов, методов и конструкторов.
+
+Ключи категорий наследуют `Javadoc > Base attributes`. В поддерживаемой ссылке
+выделяется только простое имя класса. В примере ниже обе ссылки подсвечивают
+`IOException` как checked-тип.
 
 ```java
 /**
- * @throws java.io.IOException if execution fails
+ * See {@link java.io.IOException read failures}.
+ *
+ * @throws java.io.IOException if reading fails
  */
 void execute() throws java.io.IOException {
 }
 ```
 
-В квалифицированной ссылке подсвечивается только имя класса.
-Имя пакета, квалификаторы, имя тега и описание исключения сохраняют
-стандартное оформление Javadoc.
-
-Оба тега используют одну настройку. Другие Javadoc-теги и inline-ссылки
-сохраняют стандартную подсветку IDE.
-
-Неразрешённые ссылки и типы, не относящиеся к Throwable, не подсвечиваются.
+Источник `Javadoc` управляет всеми поддерживаемыми ссылками этого контекста.
+Для `@see`, ссылок на члены класса и неразрешённых ссылок используется
+стандартное оформление IDE.
 
 ---
 
@@ -165,9 +186,9 @@ void execute() throws java.io.IOException {
 В `Settings | Tools | Throwable Highlighter` источник выбирается отдельно для `Class`, `Import`, `Catch`, `Throws` и
 `Javadoc`.
 
-- `Throwable Highlighter` использует атрибуты плагина из цветовой схемы. Для `Class`, `Catch` и `Throws` применяются
-  атрибуты категории типа.
-- `Java highlighting` использует стандартное оформление IDE для этого контекста.
+- `Throwable Highlighter` применяет атрибуты категории типа из цветовой схемы
+  во всех пяти контекстах.
+- `Java highlighting` использует стандартное оформление IDE для выбранного контекста.
 
 Действия `Use Java for all` и `Use plugin for all` меняют источник сразу для всех контекстов. Панель `Preview` показывает
 результат текущего выбора до применения. `Apply` и `OK` обновляют открытые редакторы, а `Cancel` отменяет неприменённые
@@ -189,17 +210,17 @@ void execute() throws java.io.IOException {
 
 ## Наследование цвета
 
-Ключи категорий `CLASS` и базовые ключи контекстов `IMPORT`, `CATCH`, `THROWS` и `JAVADOC` по умолчанию наследуют
-атрибуты `THROWABLE_CLASS`.
+Ключи категорий `CLASS` и базовые ключи `IMPORT`, `CATCH`, `THROWS` и `JAVADOC`
+наследуют атрибуты `THROWABLE_CLASS`. В каждой группе ключи `Checked`,
+`Runtime exception` и `Error` наследуют базовые атрибуты этой группы.
 
-Ключи категорий `CATCH` и `THROWS` по умолчанию наследуют атрибуты `THROWABLE_CATCH` и `THROWABLE_THROWS` соответственно.
-
-Собственные атрибуты категорий `CLASS` применяются к объявлениям и обычным ссылкам, `CATCH` — к типам в параметрах `catch`,
-`THROWS` — к типам в списках `throws`.
-
-Изменение родительских атрибутов применяется к наследующим ключам, пока для них сохраняется наследование.
+Собственные атрибуты категории применяются в пределах её контекста.
+Наследующие категории получают изменения базовых атрибутов автоматически.
 
 ![Наследование атрибутов Import от Class](images/throwable-import-inheritance.png)
+
+На снимке показана прежняя версия интерфейса. В текущей схеме соответствующая
+настройка называется `Import > Base attributes`.
 
 ---
 

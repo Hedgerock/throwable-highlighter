@@ -14,12 +14,9 @@ Throwable Highlighter выделяет `Throwable` и его наследник�
 
 ### IntelliJ Platform
 
-Плагин развивает контексты Java-подсветки и различение типов по их месту в иерархии `Throwable`.
-Различение категорий исключений в контекстах `CLASS`, `CATCH` и `THROWS` реализовано согласно:
-
-- [ADR-0037](decisions/0037-intellij-throwable-categories.md);
-- [ADR-0038](decisions/0038-intellij-catch-throwable-categories.md);
-- [ADR-0041](decisions/0041-intellij-throws-throwable-categories.md).
+Категории исключений реализованы во всех пяти контекстах `CLASS`, `IMPORT`,
+`CATCH`, `THROWS` и `JAVADOC`. Контекст `JAVADOC` также поддерживает ссылки
+на классы в `{@link}` и `{@linkplain}`.
 
 Оптимизация существующих контекстов опирается на измерения разрешения PSI-ссылок и проверок наследования. Корректность
 подсветки закрепляется регрессионными сценариями.
@@ -63,8 +60,9 @@ Throwable Highlighter поддерживает Java-код и выделяет `
 - явные импорты классов;
 - типы `Throwable` и его наследников в параметрах `catch`;
 - типы `Throwable` и его наследников в списках `throws` методов и конструкторов;
-- типы `Throwable` и его наследников в блочных Javadoc-тегах `@throws` и `@exception`
-  методов и конструкторов.
+- имена типов `Throwable` и его наследников в `@throws` и `@exception`
+  методов и конструкторов, а также в ссылках `{@link}` и `{@linkplain}`
+  на классы.
 
 Для объявлений и ссылок контекста `CLASS` применяются ключи категорий `THROWABLE_CHECKED`,`THROWABLE_RUNTIME_EXCEPTION` и
 `THROWABLE_ERROR`. По умолчанию они наследуют атрибуты `THROWABLE_CLASS`.
@@ -72,8 +70,12 @@ Throwable Highlighter поддерживает Java-код и выделяет `
 Для типов в параметрах `catch` применяются ключи категорий `THROWABLE_CATCH_CHECKED`,`THROWABLE_CATCH_RUNTIME_EXCEPTION` и
 `THROWABLE_CATCH_ERROR`. По умолчанию они наследуют атрибуты `THROWABLE_CATCH`.
 
-Базовые настройки подсветки используют ключи `THROWABLE_CLASS`, `THROWABLE_IMPORT`, `THROWABLE_CATCH`, `THROWABLE_THROWS` и
-`THROWABLE_JAVADOC`.
+Базовый ключ `JAVADOC` — `THROWABLE_JAVADOC`. Он наследует атрибуты
+`THROWABLE_CLASS`. Контекст охватывает имена классов в `@throws` и
+`@exception` методов и конструкторов по
+[ADR-0020](decisions/0020-intellij-javadoc-throwable-highlighting.md),
+а также ссылки на классы в `{@link}` и `{@linkplain}` по
+[ADR-0044](decisions/0044-intellij-javadoc-type-links.md).
 
 Для каждого контекста доступен независимый выбор между атрибутами плагина и стандартным оформлением IDE.
 По умолчанию применяются атрибуты плагина.
@@ -100,8 +102,8 @@ Throwable Highlighter поддерживает Java-код и выделяет `
 
 ## Реализованные контексты подсветки
 
-Плагин поддерживает отдельную подсветку типов `Throwable` и его наследников в параметрах `catch`, списках `throws`
-и блочных Javadoc-тегах `@throws` и `@exception`.
+Плагин поддерживает отдельную подсветку типов `Throwable` и его наследников
+в параметрах `catch`, списках `throws` и поддерживаемых ссылках Javadoc.
 
 Ключи категорий `CATCH` по умолчанию наследуют атрибуты `THROWABLE_CATCH`, который наследует атрибуты `THROWABLE_CLASS`.
 
@@ -118,13 +120,6 @@ Throwable Highlighter поддерживает Java-код и выделяет `
 Реализация контекста `THROWS` соответствует
 [ADR-0009: Отдельная подсветка типов Throwable в throws](decisions/0009-throwable-throws-highlighting.md).
 
-Контекст `JAVADOC` использует ключ `THROWABLE_JAVADOC` и наследует атрибуты `THROWABLE_CLASS`.
-
-Подсвечиваются имена классов в блочных Javadoc-тегах `@throws` и `@exception` методов и конструкторов.
-
-Реализация соответствует
-[ADR-0020](decisions/0020-intellij-javadoc-throwable-highlighting.md).
-
 Поведение покрыто автоматическими тестами и проверено вручную
 в sandbox IntelliJ Platform.
 
@@ -132,22 +127,25 @@ Throwable Highlighter поддерживает Java-код и выделяет `
 
 ## Категории исключений IntelliJ Platform
 
-В контекстах `CLASS`, `CATCH` и `THROWS` различаются checked-типы, наследники `RuntimeException` и наследники `Error`.
+Во всех пяти контекстах различаются checked-типы, `RuntimeException` и его
+наследники, а также `Error` и его наследники. Категории наследуют базовые
+атрибуты своего контекста.
 
-Каждый контекст использует собственные ключи категорий. Категории `CLASS` наследуют атрибуты `THROWABLE_CLASS`,
-категории `CATCH` — атрибуты `THROWABLE_CATCH` и `THROWS` — атрибуты `THROWABLE_THROWS`.
+Решения по категориям описаны в
+[ADR-0037](decisions/0037-intellij-throwable-categories.md),
+[ADR-0038](decisions/0038-intellij-catch-throwable-categories.md),
+[ADR-0041](decisions/0041-intellij-throws-throwable-categories.md) и
+[ADR-0043](decisions/0043-intellij-import-and-javadoc-throwable-categories.md).
 
-В multi-catch и в списках `throws` каждый тип классифицируется и подсвечивается отдельно. Java-пример показывает все три
-категории в контекстах `CLASS`, `CATCH` и `THROWS`.
-
-Реализация соответствует [ADR-0037](decisions/0037-intellij-throwable-categories.md),
-[ADR-0038](decisions/0038-intellij-catch-throwable-categories.md) и
-[ADR-0041](decisions/0041-intellij-throws-throwable-categories.md).
-
-Разделение контекстов, категорий и оформления реализовано согласно
+Аннотатор, цветовая схема и живой предпросмотр используют каталог
+`ThrowableHighlightingStyles` из
 [ADR-0039](decisions/0039-intellij-highlighting-style-catalog.md).
-Аннотатор, страница цветовой схемы и встроенный предпросмотр используют общий каталог `ThrowableHighlightingStyles`.
-Каталог содержит 14 цветовых ключей.
+Каталог содержит 20 цветовых ключей. Java-пример показывает все три
+категории в каждом контексте.
+
+Автоматические тесты покрывают классификацию типов, диапазоны подсветки,
+multi-catch и списки `throws`, наследование сохранённых атрибутов,
+переключение источников и теги предпросмотра.
 
 Автоматические тесты покрывают классификацию типов, выбор ключей категорий, смешанные параметры `catch` и списки `throws`,
 наследование сохранённых атрибутов, независимость источников и соответствие тегов предпросмотра.

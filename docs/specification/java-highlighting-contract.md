@@ -157,17 +157,19 @@ void execute() throws IOException {
 
 Подсветка слова `throw` не входит в контракт.
 
-Подсветка ссылок в Javadoc `@throws` и `@exception` не входит в обязательные сценарии общей базовой спецификации.
+`JAVADOC` относится к платформенному расширению IntelliJ Platform.
 
 ### Расширение IntelliJ Platform
 
-Плагин IntelliJ Platform поддерживает отдельный контекст `JAVADOC`
-согласно [ADR-0020](../decisions/0020-intellij-javadoc-throwable-highlighting.md).
+Контекст `JAVADOC` применяется к ссылкам на типы Throwable в блочных тегах
+`@throws` и `@exception` методов и конструкторов по
+[ADR-0020](../decisions/0020-intellij-javadoc-throwable-highlighting.md).
 
-Расширение применяется к именам классов Throwable в блочных тегах `@throws` и `@exception` методов и конструкторов.
-
-Реализация этого контекста на других платформах рассматривается отдельно. Она не является условием первого публичного
-выпуска VS Code.
+По [ADR-0044](../decisions/0044-intellij-javadoc-type-links.md) контекст также
+охватывает ссылки `{@link}` и `{@linkplain}` на классы в документации классов,
+методов и конструкторов. Поддерживаются квалифицированные имена и подписи.
+Если Java PSI разрешает ссылку в класс `Throwable` или его наследника,
+подсвечивается только простое имя этого класса.
 
 Плагин IntelliJ Platform предоставляет независимый выбор источника для `CLASS`, `IMPORT`, `CATCH`, `THROWS` и `JAVADOC`.
 Решение определено [ADR-0028](../decisions/0028-intellij-context-highlighting-sources.md).
@@ -191,8 +193,11 @@ void execute() throws IOException {
 В списке `throws` каждый тип классифицируется и подсвечивается отдельно. Ключи категорий наследуют атрибуты `THROWABLE_THROWS`,
 который по умолчанию наследует атрибуты `THROWABLE_CLASS`.
 
-Контексты `IMPORT` и `JAVADOC` используют собственные ключи.
-Категории `CLASS`, `CATCH` и `THROWS` относятся к платформенному расширению IntelliJ Platform.
+По [ADR-0043](../decisions/0043-intellij-import-and-javadoc-throwable-categories.md)
+контексты `IMPORT` и `JAVADOC` используют отдельные ключи для тех же трёх
+категорий. Ключи категорий наследуют `THROWABLE_IMPORT` и `THROWABLE_JAVADOC`
+соответственно. Категории во всех пяти контекстах относятся к платформенному
+расширению IntelliJ Platform.
 
 ---
 
