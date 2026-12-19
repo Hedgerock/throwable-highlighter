@@ -169,6 +169,7 @@ NNNN-краткое-название.md
 - [ADR-0042: Расширить каталог стандартных Throwable-типов VS Code](0042-vscode-standard-throwable-catalog.md)
 - [ADR-0043: Различать категории исключений в контекстах IMPORT и JAVADOC](0043-intellij-import-and-javadoc-throwable-categories.md)
 - [ADR-0044: Подсвечивать ссылки на типы Throwable в Javadoc](0044-intellij-javadoc-type-links.md)
+- [ADR-0045: Подтверждать поддержку VS Code на Linux](0045-vscode-linux-support.md)
 
 ---
 
