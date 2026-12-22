@@ -65,9 +65,20 @@ jobs:
           retention-days: 14
 
   vscode-extension-host:
-    name: VS Code Extension Host
-    runs-on: windows-2025
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.image }}
     timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: VS Code Extension Host
+            image: windows-2025
+            artifact: vscode-extension-host-diagnostics
+          - name: VS Code Extension Host (Linux)
+            image: ubuntu-24.04
+            artifact: vscode-extension-host-linux-diagnostics
 
     defaults:
       run:
@@ -117,7 +128,13 @@ jobs:
       - name: Run Extension Host tests
         timeout-minutes: 12
         run: |
-          npm run test:extension-host 2>&1 | Tee-Object -FilePath ".vscode-test/diagnostics/extension-host.log"
+          $logPath = ".vscode-test/diagnostics/extension-host.log"
+
+          if ($IsLinux) {
+            xvfb-run -a npm run test:extension-host 2>&1 | Tee-Object -FilePath $logPath
+          } else {
+            npm run test:extension-host 2>&1 | Tee-Object -FilePath $logPath
+          }
 
           exit $LASTEXITCODE
 
@@ -125,7 +142,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: vscode-extension-host-diagnostics
+          name: ${{ matrix.artifact }}
           path: |
             extensions/vscode/.vscode-test/diagnostics/
             extensions/vscode/.vscode-test/user-data/logs/
